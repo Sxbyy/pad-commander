@@ -22,7 +22,7 @@ extension AppModel {
         }
         do {
             try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
-            let dst = FileOps.uniqueURL(inbox.appendingPathComponent(url.lastPathComponent))
+            guard let dst = FileOps.importTarget(nil, file: url, in: inbox) else { throw OpError("Der Dateiname ist nicht erlaubt.") }
             try FileOps.coordinatedRead(url) { u in try FileManager.default.copyItem(at: u, to: dst) }
             if handedOver { try? FileManager.default.removeItem(at: url) }
             active.setLocation(.iPad, components: ["Eingang"])
@@ -85,16 +85,10 @@ extension AppModel {
             let name = provider.suggestedName
             count += 1
             provider.loadFileRepresentation(forTypeIdentifier: type) { url, error in
-                guard let url else {
+                guard let url, let dst = FileOps.importTarget(name, file: url, in: dir) else {
                     Task { @MainActor in AppModel.shared.flash("Ablegen fehlgeschlagen") }
                     return
                 }
-                // Der Name kommt aus einer anderen App und darf nicht in andere Ordner zeigen
-                var fileName = name.flatMap { FileOps.validName($0.replacingOccurrences(of: "/", with: "-")) } ?? url.lastPathComponent
-                if (fileName as NSString).pathExtension.isEmpty, !url.pathExtension.isEmpty {
-                    fileName += "." + url.pathExtension
-                }
-                let dst = FileOps.uniqueURL(dir.appendingPathComponent(fileName))
                 let ok = (try? FileManager.default.copyItem(at: url, to: dst)) != nil
                 Task { @MainActor in
                     panel.reload(select: ok ? dst.lastPathComponent : nil)

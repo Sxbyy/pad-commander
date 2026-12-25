@@ -137,10 +137,11 @@ final class UnzipJob: @unchecked Sendable {
         try fm.createDirectory(at: target, withIntermediateDirectories: true)
         for e in entries {
             if cancelled { throw CancellationError() }
-            let parts = e.name.split(separator: "/").map(String.init).filter { !$0.isEmpty && $0 != "." }
-            if parts.isEmpty || parts.contains("..") { continue }
+            let parts = FileOps.pathParts(e.name).filter { $0 != "." }
+            if parts.isEmpty || !parts.allSatisfy(FileOps.isComponent) { continue }
             if parts.first == "__MACOSX" { continue }
             let dst = parts.reduce(target) { $0.appendingPathComponent($1) }
+            guard FileOps.isInside(dst, target) else { continue }
             if e.isDirectory {
                 try fm.createDirectory(at: dst, withIntermediateDirectories: true)
                 continue

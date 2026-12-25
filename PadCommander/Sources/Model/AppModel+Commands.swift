@@ -256,9 +256,9 @@ extension AppModel {
         guard let root = target.root else { showMessage("Ziel", "Das Ziel ist nicht erreichbar."); return }
         var text = d.targetText.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.isEmpty { text = "/" }
-        let endsWithSlash = text.hasSuffix("/")
-        let comps = text.split(separator: "/").map(String.init).filter { !$0.isEmpty && $0 != "." }
-        if comps.contains("..") { showMessage("Ziel", "„..“ ist im Zielpfad nicht erlaubt."); return }
+        let endsWithSlash = text.unicodeScalars.last == "/"
+        let comps = FileOps.pathParts(text).filter { $0 != "." }
+        if !comps.allSatisfy(FileOps.isComponent) { showMessage("Ziel", "„..“ ist im Zielpfad nicht erlaubt."); return }
         let full = comps.reduce(root) { $0.appendingPathComponent($1) }
         var targetDir = full
         var renameTo: String?

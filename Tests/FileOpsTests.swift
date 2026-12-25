@@ -195,7 +195,42 @@ final class FileOpsTests: XCTestCase {
     }
 
     func testUngueltigeNamen() {
-        for n in ["", ".", "..", " .. ", "a/b", "../a"] { XCTAssertNil(FileOps.validName(n), n) }
+        for n in ["", ".", "..", " .. ", "a/b", "../a", "../\u{301}x", "a:\u{301}b", "..\0x"] { XCTAssertNil(FileOps.validName(n), n) }
+    }
+
+    /// "/" + U+0301 ist fuer Swift ein eigenes Zeichen, fuer das Dateisystem aber ein Trenner.
+    func testTrennerMitKombinationszeichen() throws {
+        XCTAssertEqual(FileOps.pathParts("../\u{301}x"), ["..", "\u{301}x"])
+        XCTAssertFalse(FileOps.isInside(a.appendingPathComponent("../\u{301}x"), a))
+        XCTAssertTrue(FileOps.isInside(a.appendingPathComponent("o/x"), a))
+
+        // Uebernehmen aus einer anderen App
+        let file = b.appendingPathComponent("quelle.txt")
+        for s in ["../\u{301}x", "../x", "..", ".", "", "/\u{301}", "..\0"] {
+            let dst = try XCTUnwrap(FileOps.importTarget(s, file: file, in: a), s)
+            XCTAssertEqual(FileOps.pathParts(dst.path).dropLast(), FileOps.pathParts(a.path)[...], s)
+            try put(dst, "neu")
+        }
+        XCTAssertEqual(try names(root), ["a", "b"])
+        XCTAssertEqual(try names(a).count, 7)
+        XCTAssertEqual(FileOps.importTarget("Foto.jpg", file: file, in: b)?.lastPathComponent, "Foto.jpg")
+    }
+
+    func testZipMitAusbruch() throws {
+        // gleich lange Namen, damit sie sich im fertigen Archiv austauschen lassen
+        for evil in ["../\u{301}x", "../abc", "..\\abc", "/../ab"] {
+            try put(a.appendingPathComponent("QQQQQQ"), "boese")
+            let zip = b.appendingPathComponent("o.zip")
+            try ZipJob(sources: [a.appendingPathComponent("QQQQQQ")], output: zip).run()
+            var data = try Data(contentsOf: zip)
+            let old = Data("QQQQQQ".utf8), new = Data(evil.utf8)
+            XCTAssertEqual(new.count, old.count, evil)
+            while let r = data.range(of: old) { data.replaceSubrange(r, with: new) }
+            try data.write(to: zip)
+            try UnzipJob(archive: zip, target: b.appendingPathComponent("aus")).run()
+            XCTAssertEqual(try names(b), ["aus", "o.zip"], evil)
+            XCTAssertEqual(try names(b.appendingPathComponent("aus")), [], evil)
+        }
     }
 
     func testZipHinUndZurueck() throws {

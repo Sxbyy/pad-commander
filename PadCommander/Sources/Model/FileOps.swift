@@ -47,7 +47,7 @@ enum FileOps {
     static func cloudName(_ raw: String, in dir: URL) -> String? {
         guard raw.hasPrefix("."), raw.hasSuffix(".icloud"), raw.count > 8 else { return nil }
         let name = String(raw.dropFirst().dropLast(7))
-        if name == "." || name == ".." || name.contains("/") { return nil }
+        guard isComponent(name) else { return nil }
         return FileManager.default.fileExists(atPath: dir.appendingPathComponent(name).path) ? nil : name
     }
 
@@ -158,11 +158,37 @@ enum FileOps {
         }
     }
 
+    /// Zerlegt an jedem "/" so, wie es das Dateisystem tut. Swift-Zeichen reichen dafuer nicht:
+    /// "/" plus Kombinationszeichen (U+0301) ist dort ein einziges Zeichen ungleich "/".
+    static func pathParts(_ path: String) -> [String] {
+        path.unicodeScalars.split(separator: "/").map { String($0) }
+    }
+
+    /// Genau ein Eintrag in einem Ordner: kein Trenner, kein NUL, nicht "." oder "..".
+    static func isComponent(_ name: String) -> Bool {
+        !name.isEmpty && name != "." && name != ".." && !name.unicodeScalars.contains { $0 == "/" || $0.value == 0 }
+    }
+
+    /// Liegt der Pfad wirklich unterhalb des Ordners?
+    static func isInside(_ url: URL, _ dir: URL) -> Bool {
+        let base = pathParts(dir.path), parts = pathParts(url.path)
+        return parts.count > base.count && Array(parts.prefix(base.count)) == base && !parts.dropFirst(base.count).contains("..")
+    }
+
+    /// Freier Platz fuer eine Datei von aussen. Der vorgeschlagene Name kommt aus einer anderen App.
+    static func importTarget(_ suggested: String?, file: URL, in dir: URL) -> URL? {
+        var clean = String.UnicodeScalarView()
+        for c in (suggested ?? file.lastPathComponent).unicodeScalars { clean.append(c == "/" || c.value == 0 ? "-" : c) }
+        var name = String(clean)
+        if !isComponent(name) { name = "Datei" }
+        if (name as NSString).pathExtension.isEmpty, isComponent(file.pathExtension) { name += "." + file.pathExtension }
+        let dst = uniqueURL(dir.appendingPathComponent(name))
+        return isInside(dst, dir) ? dst : nil
+    }
+
     static func validName(_ name: String) -> String? {
         let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        if n.isEmpty || n == "." || n == ".." { return nil }
-        if n.contains("/") || n.contains(":") { return nil }
-        return n
+        return isComponent(n) && !n.unicodeScalars.contains(":") ? n : nil
     }
 
     /// Lesen mit Dateikoordination (laedt iCloud-Dateien bei Bedarf herunter).
