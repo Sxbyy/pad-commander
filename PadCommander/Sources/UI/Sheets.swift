@@ -27,15 +27,25 @@ struct EditorView: View {
     @State private var dirty = false
     @State private var askDiscard = false
     @State private var saveFailed = false
+    @State private var askOverwrite = false
+    /// Stand der Datei beim Oeffnen bzw. letzten Speichern.
+    @State private var known: Date?
 
     init(model: AppModel, doc: EditorDoc) {
         self.model = model
         self.doc = doc
         _text = State(initialValue: doc.text)
+        _known = State(initialValue: doc.modified)
     }
 
-    private func save() -> Bool {
+    private func save(force: Bool = false) -> Bool {
+        if !force, let known, let now = FileOps.modified(doc.url), now != known {
+            // kurz warten: kommt der Aufruf aus einem anderen Hinweis, muss der erst zu sein
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { askOverwrite = true }
+            return false
+        }
         if model.saveEditor(doc, text: text) {
+            known = FileOps.modified(doc.url)
             dirty = false
             return true
         }
@@ -72,6 +82,12 @@ struct EditorView: View {
                     Button("Abbrechen", role: .cancel) {}
                 } message: {
                     Text("„\(doc.url.lastPathComponent)“ wurde geändert.")
+                }
+                .alert("Datei wurde inzwischen geändert", isPresented: $askOverwrite) {
+                    Button("Überschreiben", role: .destructive) { _ = save(force: true) }
+                    Button("Abbrechen", role: .cancel) {}
+                } message: {
+                    Text("„\(doc.url.lastPathComponent)“ wurde seit dem Öffnen von anderer Stelle geändert. Diese Änderungen gingen verloren.")
                 }
                 .alert("Speichern fehlgeschlagen", isPresented: $saveFailed) {
                     Button("OK", role: .cancel) {}

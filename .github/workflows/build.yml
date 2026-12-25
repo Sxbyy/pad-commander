@@ -2,11 +2,12 @@ name: Build
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: build
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 defaults:
   run:
@@ -21,7 +22,7 @@ jobs:
       - name: Änderungen anwenden
         id: edits
         run: |
-          if ls edits/*.edit >/dev/null 2>&1; then
+          if [ "$GITHUB_EVENT_NAME" != pull_request ] && ls edits/*.edit >/dev/null 2>&1; then
             python3 scripts/apply_edits.py 2>&1 | tee "$RUNNER_TEMP/edits.log"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -92,7 +93,7 @@ jobs:
           if [ $rc -ne 0 ]; then rm -f "$GITHUB_WORKSPACE/out/PadCommander.swiftpm.zip"; exit $rc; fi
           ls -la "$GITHUB_WORKSPACE/out"
 
-      - name: UI-Test im iPad-Simulator
+      - name: Tests im iPad-Simulator
         id: test
         if: steps.build.outcome == 'success'
         continue-on-error: true
@@ -115,7 +116,8 @@ jobs:
           exit $rc
 
       - name: Release (IPA, Playground, SideStore-Quelle)
-        if: steps.build.outcome == 'success'
+        # nur wenn alles stimmt, damit alle drei Installationswege immer dieselbe geprüfte Version liefern
+        if: github.event_name != 'pull_request' && steps.test.outcome == 'success' && steps.playground.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -131,15 +133,13 @@ jobs:
             fi
           done
           python3 scripts/make_source.py out/source.json "$VERSION" "$BUILD" out/PadCommander.ipa out
-          ASSETS=(out/PadCommander.ipa out/source.json out/icon.png)
-          PG="fehlt in diesem Build (siehe ci-results/playground.log)"
-          if [ -f out/PadCommander.swiftpm.zip ]; then ASSETS+=(out/PadCommander.swiftpm.zip); PG="PadCommander.swiftpm.zip"; fi
+          ASSETS=(out/PadCommander.ipa out/PadCommander.swiftpm.zip out/source.json out/icon.png)
           for f in out/screen-*.png; do if [ -f "$f" ]; then ASSETS+=("$f"); fi; done
           NOTES=$(cat <<EOF
-          Version $VERSION (Build $BUILD), gebaut aus ${SHA:0:7} am $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M'). UI-Test im iPad-Simulator: ${{ steps.test.outcome }}.
+          Version $VERSION (Build $BUILD), gebaut aus ${SHA:0:7} am $(TZ=Europe/Berlin date '+%d.%m.%Y %H:%M'). Tests im iPad-Simulator bestanden.
 
           **Installieren** (ausführlich im README):
-          1. **Direkt auf dem iPad, ohne PC:** $PG in der kostenlosen App „Swift Playground“ öffnen und ▶ antippen.
+          1. **Direkt auf dem iPad, ohne PC:** PadCommander.swiftpm.zip in der kostenlosen App „Swift Playground“ öffnen und ▶ antippen.
           2. **SideStore:** Quelle https://github.com/Sxbyy/pad-commander/releases/download/latest/source.json hinzufügen.
           3. **Sideloadly am PC:** PadCommander.ipa mit kostenloser Apple-ID aufspielen (alle 7 Tage erneuern).
           EOF
@@ -188,3 +188,9 @@ jobs:
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ergebnisse $GITHUB_RUN_ID"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+
+      - name: Fehler melden
+        if: steps.test.outcome == 'failure' || steps.playground.outcome == 'failure'
+        run: |
+          echo "Tests: ${{ steps.test.outcome }}, Playground-Paket: ${{ steps.playground.outcome }} – nichts veröffentlicht"
+          exit 1

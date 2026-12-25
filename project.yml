@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
+    MARKETING_VERSION: "1.2"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
@@ -67,13 +67,27 @@ targets:
         TEST_TARGET_NAME: PadCommander
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "2"
+  PadCommanderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PadCommander
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.sxbyy.padcommander.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "2"
 schemes:
   PadCommander:
     build:
       targets:
         PadCommander: all
         PadCommanderUITests: [test]
+        PadCommanderTests: [test]
     test:
       config: Debug
       targets:
+        - PadCommanderTests
         - PadCommanderUITests

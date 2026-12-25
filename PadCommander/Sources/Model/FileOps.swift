@@ -36,8 +36,88 @@ enum FileOps {
         return FileManager.default.fileExists(atPath: url.path, isDirectory: &d) && d.boolValue
     }
 
+    /// Auch wahr, wenn die Datei nur in iCloud liegt und hier erst ein Platzhalter steht.
     static func exists(_ url: URL) -> Bool {
-        FileManager.default.fileExists(atPath: url.path)
+        FileManager.default.fileExists(atPath: onDisk(url).path)
+    }
+
+    /// iCloud legt fuer nicht geladene Dateien ".Name.icloud" an. Gibt "Name" zurueck, sonst nil.
+    static func cloudName(_ raw: String) -> String? {
+        guard raw.hasPrefix("."), raw.hasSuffix(".icloud"), raw.count > 8 else { return nil }
+        return String(raw.dropFirst().dropLast(7))
+    }
+
+    /// Der Eintrag, der wirklich im Ordner steht: die Datei selbst oder ihr iCloud-Platzhalter.
+    static func onDisk(_ url: URL) -> URL {
+        let fm = FileManager.default
+        if fm.fileExists(atPath: url.path) { return url }
+        let placeholder = url.deletingLastPathComponent().appendingPathComponent(".\(url.lastPathComponent).icloud")
+        return fm.fileExists(atPath: placeholder.path) ? placeholder : url
+    }
+
+    /// Ordnerinhalt mit den echten Namen (Platzhalter erscheinen als die Datei, fuer die sie stehen).
+    static func children(_ dir: URL) throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(atPath: dir.path).map { dir.appendingPathComponent(cloudName($0) ?? $0) }
+    }
+
+    static func hasPlaceholder(_ url: URL) -> Bool {
+        guard isDir(url) else { return onDisk(url) != url }
+        guard let en = FileManager.default.enumerator(atPath: url.path) else { return false }
+        while let p = en.nextObject() as? String {
+            if cloudName((p as NSString).lastPathComponent) != nil { return true }
+        }
+        return false
+    }
+
+    static func modified(_ url: URL) -> Date? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
+    }
+
+    /// Derselbe Eintrag, auch wenn der Pfad anders geschrieben ist (Gross/Klein auf USB-Sticks, Verknuepfungen).
+    static func same(_ a: URL, _ b: URL) -> Bool {
+        if a.standardizedFileURL.path == b.standardizedFileURL.path { return true }
+        func ident(_ u: URL) -> (any NSCopying & NSSecureCoding & NSObjectProtocol)? {
+            (try? URL(fileURLWithPath: u.path).resourceValues(forKeys: [.fileResourceIdentifierKey]))?.fileResourceIdentifier
+        }
+        guard let x = ident(a), let y = ident(b) else { return false }
+        return x.isEqual(y)
+    }
+
+    /// Ist das Ziel die Quelle selbst? Name und Ordner zaehlen mit, weil leere Dateien auf FAT-Sticks alle dieselbe Kennung haben.
+    static func isItself(_ src: URL, _ dst: URL) -> Bool {
+        src.lastPathComponent.lowercased() == dst.lastPathComponent.lowercased()
+            && same(src.deletingLastPathComponent(), dst.deletingLastPathComponent()) && same(src, dst)
+    }
+
+    /// Verschieben durch Umbenennen: nur auf demselben Datentraeger, und iCloud-Platzhalter nie aus iCloud heraus
+    /// (sonst waere die Datei in iCloud geloescht und hier nur der leere Platzhalter uebrig).
+    static func canRename(_ src: URL, into dir: URL) -> Bool {
+        func volume(_ u: URL) -> (any NSCopying & NSSecureCoding & NSObjectProtocol)? {
+            (try? URL(fileURLWithPath: u.path).resourceValues(forKeys: [.volumeIdentifierKey]))?.volumeIdentifier
+        }
+        guard let a = volume(src.deletingLastPathComponent()), let b = volume(dir), a.isEqual(b) else { return false }
+        return !hasPlaceholder(src) || FileManager.default.isUbiquitousItem(at: dir)
+    }
+
+    /// Versteckter Name im selben Ordner fuer noch unfertige Dateien.
+    static func tempSibling(_ url: URL) -> URL {
+        url.deletingLastPathComponent().appendingPathComponent(".pc-teil-" + UUID().uuidString.prefix(8))
+    }
+
+    /// Setzt einen fertigen Eintrag an seinen Platz. Der alte am Ziel wird erst geloescht, wenn der neue dort liegt.
+    static func swapIn(_ new: URL, to dst: URL) throws {
+        let fm = FileManager.default
+        try coordinatedWrite(dst) { u in
+            let old = onDisk(u)
+            guard fm.fileExists(atPath: old.path) else { try fm.moveItem(at: new, to: u); return }
+            let backup = tempSibling(u)
+            try fm.moveItem(at: old, to: backup)
+            do { try fm.moveItem(at: new, to: u) } catch {
+                try? fm.moveItem(at: backup, to: old)
+                throw error
+            }
+            try? fm.removeItem(at: backup)
+        }
     }
 
     /// Groesse einer Datei oder eines ganzen Ordners.
@@ -123,7 +203,7 @@ final class TransferJob: @unchecked Sendable {
     private(set) var skippedCount = 0
 
     var report: (Progress) -> Void = { _ in }
-    var ask: (String) async -> ConflictChoice = { _ in .cancel }
+    var ask: (_ new: URL, _ old: URL) async -> ConflictChoice = { _, _ in .cancel }
 
     init(op: Op, sources: [URL], targetDir: URL, renameTo: String?, policy: ConflictPolicy) {
         self.op = op
@@ -143,10 +223,13 @@ final class TransferJob: @unchecked Sendable {
 
     func run() async throws {
         let target = targetDir.standardizedFileURL
-        for s in sources {
-            let sp = s.standardizedFileURL.path
-            if target.path == sp || target.path.hasPrefix(sp + "/") {
-                throw OpError("„\(s.lastPathComponent)“ kann nicht in sich selbst \(op == .copy ? "kopiert" : "verschoben") werden.")
+        for s in sources where FileOps.isDir(s) {
+            var dir = target
+            while dir.path != "/" {
+                if FileOps.same(dir, s) {
+                    throw OpError("„\(s.lastPathComponent)“ kann nicht in sich selbst \(op == .copy ? "kopiert" : "verschoben") werden.")
+                }
+                dir.deleteLastPathComponent()
             }
         }
         if !FileOps.exists(targetDir) {
@@ -158,22 +241,20 @@ final class TransferJob: @unchecked Sendable {
             try checkCancel()
             let name = (sources.count == 1 ? renameTo : nil) ?? s.lastPathComponent
             var dst = targetDir.appendingPathComponent(name)
-            if dst.standardizedFileURL.path == s.standardizedFileURL.path {
-                if op == .move { continue }
-                dst = FileOps.uniqueURL(dst)
-            }
+            if op == .move && dst.standardizedFileURL.path == s.standardizedFileURL.path { continue }
+            if op == .copy && FileOps.isItself(s, dst) { dst = FileOps.uniqueURL(dst) }
             try await transfer(s, to: dst)
             finishedCount += 1
         }
         report(Progress(title: title, detail: "Fertig", fraction: 1))
     }
 
-    private func resolveConflict(_ dst: URL) async throws -> ConflictPolicy {
+    private func resolveConflict(_ src: URL, _ dst: URL) async throws -> ConflictPolicy {
         switch policy {
         case .overwrite, .skip, .rename:
             return policy
         case .ask:
-            let choice = await ask(dst.lastPathComponent)
+            let choice = await ask(src, dst)
             switch choice {
             case .overwrite: return .overwrite
             case .overwriteAll: policy = .overwrite; return .overwrite
@@ -189,11 +270,16 @@ final class TransferJob: @unchecked Sendable {
         try checkCancel()
         var dst = dstIn
         let srcIsDir = FileOps.isDir(src)
+        var replace = false
         if FileOps.exists(dst) {
+            if op == .move && FileOps.isItself(src, dst) {
+                // nur Gross-/Kleinschreibung geaendert
+                try FileOps.coordinatedWrite(src, options: [.forMoving]) { u in try fm.moveItem(at: u, to: dst) }
+                return
+            }
             if srcIsDir && FileOps.isDir(dst) {
                 // Ordner zusammenfuehren
-                let children = try fm.contentsOfDirectory(at: src, includingPropertiesForKeys: nil)
-                for child in children {
+                for child in try FileOps.children(src) {
                     try await transfer(child, to: dst.appendingPathComponent(child.lastPathComponent))
                 }
                 if op == .move, (try? fm.contentsOfDirectory(atPath: src.path))?.isEmpty == true {
@@ -201,7 +287,7 @@ final class TransferJob: @unchecked Sendable {
                 }
                 return
             }
-            switch try await resolveConflict(dst) {
+            switch try await resolveConflict(src, dst) {
             case .skip:
                 skippedCount += 1
                 doneBytes += FileOps.size(of: src)
@@ -209,13 +295,17 @@ final class TransferJob: @unchecked Sendable {
             case .rename:
                 dst = FileOps.uniqueURL(dst)
             case .overwrite, .ask:
-                try FileOps.coordinatedWrite(dst, options: [.forDeleting]) { u in try fm.removeItem(at: u) }
+                if FileOps.isDir(dst) {
+                    throw OpError("„\(dst.lastPathComponent)“ ist im Ziel ein Ordner und wird nicht durch eine Datei ersetzt.")
+                }
+                replace = true
             }
+            try checkCancel()
         }
-        if op == .move {
+        if op == .move && FileOps.canRename(src, into: dst.deletingLastPathComponent()) {
             let bytes = FileOps.size(of: src)
             let moved: Bool = (try? FileOps.coordinatedWrite(src, options: [.forMoving]) { u in
-                try fm.moveItem(at: u, to: dst)
+                if replace { try FileOps.swapIn(u, to: dst) } else { try fm.moveItem(at: u, to: dst) }
                 return true
             }) ?? false
             if moved {
@@ -225,51 +315,69 @@ final class TransferJob: @unchecked Sendable {
             }
         }
         try FileOps.coordinatedRead(src) { readURL in
-            try copyTree(readURL, to: dst)
+            if replace && srcIsDir {
+                // Ordner ersetzt eine Datei: erst vollstaendig daneben aufbauen
+                let tmp = FileOps.tempSibling(dst)
+                defer { try? fm.removeItem(at: tmp) }
+                try copyTree(readURL, to: tmp)
+                try FileOps.swapIn(tmp, to: dst)
+            } else {
+                try copyTree(readURL, to: dst, replace: replace)
+            }
         }
         if op == .move {
-            try FileOps.coordinatedWrite(src, options: [.forDeleting]) { u in try fm.removeItem(at: u) }
+            try FileOps.coordinatedWrite(src, options: [.forDeleting]) { u in try fm.removeItem(at: FileOps.onDisk(u)) }
         }
     }
 
-    private func copyTree(_ src: URL, to dst: URL) throws {
+    private func copyTree(_ src: URL, to dst: URL, replace: Bool = false) throws {
         try checkCancel()
         if FileOps.isDir(src) {
             try fm.createDirectory(at: dst, withIntermediateDirectories: true)
-            for child in try fm.contentsOfDirectory(at: src, includingPropertiesForKeys: nil) {
+            for child in try FileOps.children(src) {
                 try copyTree(child, to: dst.appendingPathComponent(child.lastPathComponent))
             }
-            return
+        } else if FileOps.onDisk(src) != src {
+            // nur in iCloud: der koordinierte Zugriff laedt die Datei erst herunter
+            try FileOps.coordinatedRead(src) { u in try copyFile(u, to: dst, replace: replace) }
+        } else {
+            try copyFile(src, to: dst, replace: replace)
         }
-        try copyFile(src, to: dst)
     }
 
-    private func copyFile(_ src: URL, to dst: URL) throws {
+    /// Schreibt unter einem versteckten Namen; erst die vollstaendige Kopie bekommt den richtigen Namen.
+    private func copyFile(_ src: URL, to dst: URL, replace: Bool) throws {
         let input = try FileHandle(forReadingFrom: src)
         defer { try? input.close() }
-        guard fm.createFile(atPath: dst.path, contents: nil) else {
+        let attrs = try? fm.attributesOfItem(atPath: src.resolvingSymlinksInPath().path)
+        let tmp = FileOps.tempSibling(dst)
+        defer { try? fm.removeItem(at: tmp) }
+        guard fm.createFile(atPath: tmp.path, contents: nil) else {
             throw OpError("„\(dst.lastPathComponent)“ kann im Ziel nicht angelegt werden.")
         }
-        let output = try FileHandle(forWritingTo: dst)
-        var ok = false
-        defer {
-            try? output.close()
-            if !ok { try? fm.removeItem(at: dst) }
-        }
+        let output = try FileHandle(forWritingTo: tmp)
+        defer { try? output.close() }
+        var written: Int64 = 0
         let chunk = 4 * 1024 * 1024
         while true {
             try checkCancel()
             let data = try autoreleasepool { try input.read(upToCount: chunk) } ?? Data()
             if data.isEmpty { break }
             try output.write(contentsOf: data)
+            written += Int64(data.count)
             doneBytes += Int64(data.count)
             tick(src.lastPathComponent)
         }
-        ok = true
-        if let attrs = try? fm.attributesOfItem(atPath: src.path), let date = attrs[.modificationDate] as? Date {
-            try? output.close()
-            try? fm.setAttributes([.modificationDate: date], ofItemAtPath: dst.path)
+        // vor dem Loeschen der Quelle wirklich auf den Datentraeger schreiben (nicht jedes Netzlaufwerk kann das)
+        if op == .move { try? output.synchronize() }
+        try output.close()
+        if let size = (attrs?[.size] as? NSNumber)?.int64Value, written < size {
+            throw OpError("„\(src.lastPathComponent)“ konnte nicht vollständig gelesen werden.")
         }
+        if let dates = attrs?.filter({ $0.key == .modificationDate || $0.key == .creationDate }) {
+            try? fm.setAttributes(dates, ofItemAtPath: tmp.path)
+        }
+        if replace { try FileOps.swapIn(tmp, to: dst) } else { try fm.moveItem(at: tmp, to: dst) }
     }
 
     private func tick(_ name: String, force: Bool = false) {
@@ -295,7 +403,7 @@ final class DeleteJob: @unchecked Sendable {
         for (i, u) in urls.enumerated() {
             if cancelled { throw CancellationError() }
             report(Progress(title: "Löschen", detail: u.lastPathComponent, fraction: Double(i) / Double(max(urls.count, 1))))
-            try FileOps.coordinatedWrite(u, options: [.forDeleting]) { url in try fm.removeItem(at: url) }
+            try FileOps.coordinatedWrite(u, options: [.forDeleting]) { url in try fm.removeItem(at: FileOps.onDisk(url)) }
         }
     }
 }

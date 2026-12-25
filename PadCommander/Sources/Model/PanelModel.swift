@@ -72,6 +72,11 @@ final class PanelModel {
     }
 
     func reload(select name: String? = nil) {
+        if let r = root, location.kind == .bookmark, !FileOps.exists(r) {
+            // z. B. USB-Stick ab- und wieder angesteckt: Zugriff neu holen
+            LocationAccess.shared.release(location)
+            root = nil
+        }
         if root == nil { resolveRoot() }
         guard let dir else {
             items = []
@@ -79,6 +84,7 @@ final class PanelModel {
             return
         }
         let previous = name.map { dir.appendingPathComponent($0) } ?? cursor
+        let oldIndex = cursorIndex
         var list: [FileItem]
         do {
             list = try Lister.list(dir, showHidden: showHidden)
@@ -97,7 +103,8 @@ final class PanelModel {
         } else if let c = cursor, existing.contains(c) {
             // bleibt
         } else {
-            cursor = list.first?.url
+            // Eintrag ist weg (geloescht, verschoben): Cursor an derselben Stelle lassen
+            cursor = oldIndex.flatMap { i in list.isEmpty ? nil : list[min(i, list.count - 1)].url } ?? list.first?.url
         }
         watch(dir)
         onChange?()

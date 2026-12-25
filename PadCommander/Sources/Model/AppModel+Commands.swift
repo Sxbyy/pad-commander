@@ -27,7 +27,8 @@ extension AppModel {
         if isUITest { lastKey += Self.keyName(input, flags) + " " }
         if keyLogOnly { return }
         if busy != nil {
-            if input == UIKeyCommand.inputEscape { busy?.cancel?() }
+            guard input == UIKeyCommand.inputEscape else { return }
+            if case .conflict(let c)? = dialog { c.resolve(.cancel) } else { busy?.cancel?() }
             return
         }
         // Dieselbe Enter-/Esc-Taste, die gerade einen Dialog geschlossen hat, nicht noch einmal auswerten
@@ -263,7 +264,8 @@ extension AppModel {
         var renameTo: String?
         if d.sources.count == 1 && !endsWithSlash && !comps.isEmpty {
             let isSelf = full.standardizedFileURL.path == d.sources[0].standardizedFileURL.path
-            if !FileOps.isDir(full) || isSelf {
+            // Gleicher Name wie die Quelle: den vorhandenen Ordner zusammenfuehren statt „Bilder/Bilder“ anzulegen
+            if !FileOps.isDir(full) || isSelf || comps.last == d.sources[0].lastPathComponent {
                 targetDir = full.deletingLastPathComponent()
                 renameTo = comps.last
             }
@@ -271,15 +273,25 @@ extension AppModel {
         let job = TransferJob(op: d.op, sources: d.sources, targetDir: targetDir, renameTo: renameTo, policy: d.policy)
         run(title: d.op == .copy ? "Kopieren" : "Verschieben", cancel: { job.cancel() }, select: renameTo ?? (d.sources.count == 1 ? d.sources[0].lastPathComponent : nil), in: target) { [weak self] in
             job.report = { p in Task { @MainActor in self?.busy?.progress = p } }
-            job.ask = { name in await self?.askConflict(name) ?? .cancel }
+            job.ask = { new, old in await self?.askConflict(new, old) ?? .cancel }
             try await job.run()
+            if job.skippedCount > 0 { self?.flash("Fertig, \(job.skippedCount) übersprungen") }
         }
         if d.op == .move { active.unmarkAll() } else { panel(d.targetSide.other).unmarkAll() }
     }
 
-    func askConflict(_ name: String) async -> ConflictChoice {
-        await withCheckedContinuation { (cont: CheckedContinuation<ConflictChoice, Never>) in
-            dialog = .conflict(ConflictDialog(name: name) { [weak self] choice in
+    func askConflict(_ new: URL, _ old: URL) async -> ConflictChoice {
+        func info(_ u: URL) -> String {
+            if FileOps.isDir(u) { return "Ordner" }
+            return Format.human(FileOps.size(of: u)) + ", " + Format.date(FileOps.modified(u))
+        }
+        let detail = "Vorhanden: \(info(old))\nNeu: \(info(new))"
+        return await withCheckedContinuation { (cont: CheckedContinuation<ConflictChoice, Never>) in
+            var answered = false
+            dialog = .conflict(ConflictDialog(name: old.lastPathComponent, detail: detail) { [weak self] choice in
+                // zwei schnelle Antworten (Doppeltipp, Esc + Tipp) wuerden die App abstuerzen lassen
+                if answered { return }
+                answered = true
                 self?.dialog = nil
                 cont.resume(returning: choice)
             })
@@ -290,10 +302,13 @@ extension AppModel {
     func run(title: String, cancel: (() -> Void)?, select: String? = nil, in panelToSelect: PanelModel? = nil,
              work: @escaping () async throws -> Void) {
         busy = BusyState(progress: OpProgress(title: title, detail: "", fraction: nil), cancel: cancel)
+        // die automatische Sperre wuerde lange Kopien anhalten
+        UIApplication.shared.isIdleTimerDisabled = true
         Task { @MainActor in
             var failure: Error?
             do { try await work() } catch { failure = error }
             busy = nil
+            UIApplication.shared.isIdleTimerDisabled = false
             reloadBoth()
             if let name = select, let p = panelToSelect { p.reload(select: name); p.requestScroll() }
             if let e = failure {

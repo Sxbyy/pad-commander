@@ -359,7 +359,7 @@ struct ConflictDialogView: View {
         DialogFrame(theme: t, title: "Datei existiert bereits", width: 560) {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 30)).foregroundStyle(.orange)
-                Text("„\(dialog.name)“ gibt es im Ziel schon. Was soll passieren?")
+                Text("„\(dialog.name)“ gibt es im Ziel schon. Was soll passieren?\n\(dialog.detail)")
                     .fixedSize(horizontal: false, vertical: true)
             }
             let choices: [(String, ConflictChoice)] = [

@@ -95,12 +95,9 @@ enum Lister {
         var out: [FileItem] = []
         out.reserveCapacity(names.count)
         for raw in names {
-            var name = raw
-            var cloudOnly = false
-            if name.hasPrefix("."), name.hasSuffix(".icloud"), name.count > 8 {
-                cloudOnly = true
-                name = String(name.dropFirst().dropLast(7))
-            }
+            let cloudName = FileOps.cloudName(raw)
+            let cloudOnly = cloudName != nil
+            let name = cloudName ?? raw
             let stored = dir.appendingPathComponent(raw)
             let values = try? stored.resourceValues(forKeys: Set(keys))
             let hidden = !cloudOnly && (values?.isHidden ?? false || name.hasPrefix("."))

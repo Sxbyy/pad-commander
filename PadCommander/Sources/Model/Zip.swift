@@ -184,12 +184,12 @@ final class UnzipJob: @unchecked Sendable {
                 }
                 try filter?.finalize()
                 try oh.close()
+                if crc != e.crc { throw OpError("Prüfsumme von „\(e.name)“ stimmt nicht – Archiv beschädigt.") }
             } catch {
                 try? oh.close()
                 try? fm.removeItem(at: out)
                 throw error
             }
-            if crc != e.crc { throw OpError("Prüfsumme von „\(e.name)“ stimmt nicht – Archiv beschädigt.") }
             if let m = e.modified { try? fm.setAttributes([.modificationDate: m], ofItemAtPath: out.path) }
         }
     }
@@ -214,26 +214,26 @@ final class ZipJob: @unchecked Sendable {
 
     private struct Item { let url: URL; let name: String; let isDir: Bool }
 
-    private func collect() -> [Item] {
+    private func collect() throws -> [Item] {
         var list: [Item] = []
-        func walk(_ url: URL, _ name: String) {
+        func walk(_ url: URL, _ name: String) throws {
             if FileOps.isDir(url) {
                 list.append(Item(url: url, name: name + "/", isDir: true))
-                let children = (try? FileManager.default.contentsOfDirectory(atPath: url.path)) ?? []
-                for c in children.sorted() where c != ".DS_Store" {
-                    walk(url.appendingPathComponent(c), name + "/" + c)
+                // nicht lesbare Ordner muessen abbrechen, sonst fehlen im Archiv unbemerkt Dateien
+                for c in try FileOps.children(url).sorted(by: { $0.path < $1.path }) where c.lastPathComponent != ".DS_Store" {
+                    try walk(c, name + "/" + c.lastPathComponent)
                 }
             } else {
                 list.append(Item(url: url, name: name, isDir: false))
             }
         }
-        for s in sources { walk(s, s.lastPathComponent) }
+        for s in sources { try walk(s, s.lastPathComponent) }
         return list
     }
 
     func run() throws {
         let fm = FileManager()
-        let items = collect()
+        let items = try collect()
         if items.count > 0xFFFF { throw OpError("Mehr als 65.535 Einträge lassen sich (noch) nicht in ein Archiv packen.") }
         let total = max(1, sources.reduce(Int64(0)) { $0 + FileOps.size(of: $1) })
         if total > Int64(UInt32.max) - 1 { throw OpError("Mehr als 4 GB lassen sich (noch) nicht packen.") }
@@ -275,7 +275,7 @@ final class ZipJob: @unchecked Sendable {
             var csize: UInt64 = 0
             var usize: UInt64 = 0
             if !item.isDir {
-                let input = try FileHandle(forReadingFrom: item.url)
+                let input = try FileOps.coordinatedRead(item.url) { try FileHandle(forReadingFrom: $0) }
                 defer { try? input.close() }
                 var filter: OutputFilter?
                 if method == 8 {

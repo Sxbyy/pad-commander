@@ -9,8 +9,11 @@ extension AppModel {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         let inbox = LocationAccess.documents.appendingPathComponent("Eingang", isDirectory: true)
-        if url.standardizedFileURL.path.hasPrefix(LocationAccess.documents.standardizedFileURL.path + "/"),
-           !url.path.contains("/Inbox/") {
+        let path = url.resolvingSymlinksInPath().path
+        let docs = LocationAccess.documents.resolvingSymlinksInPath().path
+        // Nur Apples Uebergabeordner wird geleert, nie ein Ordner „Inbox“ in iCloud oder einer anderen App
+        let handedOver = path.hasPrefix(docs + "/Inbox/")
+        if path.hasPrefix(docs + "/"), !handedOver {
             // liegt schon in unserem Ordner
             left.setLocation(.iPad, components: [])
             _ = left.reveal(url)
@@ -21,7 +24,7 @@ extension AppModel {
             try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
             let dst = FileOps.uniqueURL(inbox.appendingPathComponent(url.lastPathComponent))
             try FileOps.coordinatedRead(url) { u in try FileManager.default.copyItem(at: u, to: dst) }
-            if url.path.contains("/Inbox/") { try? FileManager.default.removeItem(at: url) }
+            if handedOver { try? FileManager.default.removeItem(at: url) }
             active.setLocation(.iPad, components: ["Eingang"])
             active.reload(select: dst.lastPathComponent)
             active.requestScroll()
@@ -34,6 +37,11 @@ extension AppModel {
     /// Beginn eines Ziehvorgangs aus einem Fenster.
     func beginDrag(_ item: FileItem, in panel: PanelModel) -> NSItemProvider {
         activate(panel.side)
+        guard !item.isParent else {
+            dragSources = []
+            dragNames = []
+            return NSItemProvider()
+        }
         if !panel.marked.contains(item.url) { panel.marked = [] }
         panel.cursor = item.url
         let sources = panel.selection.map { $0.url }
@@ -54,6 +62,7 @@ extension AppModel {
 
     /// Ablegen in einem Fenster.
     func handleDrop(_ providers: [NSItemProvider], on panel: PanelModel) -> Bool {
+        guard busy == nil else { return false }
         // Eigener Ziehvorgang? Ein abgebrochener alter darf eine Datei aus einer anderen App nicht kapern.
         let names = dragNames
         let foreign = providers.contains { p in p.suggestedName.map { !names.contains($0) } ?? false }
@@ -76,8 +85,12 @@ extension AppModel {
             let name = provider.suggestedName
             count += 1
             provider.loadFileRepresentation(forTypeIdentifier: type) { url, error in
-                guard let url else { return }
-                var fileName = name ?? url.lastPathComponent
+                guard let url else {
+                    Task { @MainActor in AppModel.shared.flash("Ablegen fehlgeschlagen") }
+                    return
+                }
+                // Der Name kommt aus einer anderen App und darf nicht in andere Ordner zeigen
+                var fileName = (name ?? url.lastPathComponent).replacingOccurrences(of: "/", with: "-")
                 if (fileName as NSString).pathExtension.isEmpty, !url.pathExtension.isEmpty {
                     fileName += "." + url.pathExtension
                 }
@@ -85,7 +98,7 @@ extension AppModel {
                 let ok = (try? FileManager.default.copyItem(at: url, to: dst)) != nil
                 Task { @MainActor in
                     panel.reload(select: ok ? dst.lastPathComponent : nil)
-                    if ok { AppModel.shared.flash("„\(dst.lastPathComponent)“ abgelegt") }
+                    AppModel.shared.flash(ok ? "„\(dst.lastPathComponent)“ abgelegt" : "„\(dst.lastPathComponent)“ konnte nicht abgelegt werden")
                 }
             }
         }

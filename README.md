@@ -86,7 +86,8 @@ TrollStore ginge nur mit sehr alten iPadOS-Versionen, Pad Commander braucht aber
 - Zwei Dateifenster nebeneinander, Laufwerksleiste, Pfadzeile, Spalten Name / Erw. / Größe / Datum (antippen = sortieren)
 - **F3** Ansehen (Bilder, PDF, Video, Musik, Office … mit Markieren/Zeichnen), **F4** Texteditor, **F5** Kopieren,
   **F6** Verschieben, **F7** Neuer Ordner, **F8** Löschen, **F9** Teilen, **F2** Umbenennen
-- Kopieren und Verschieben mit Fortschritt und Abbrechen. Gibt es eine Datei schon, fragt die App nach: überschreiben, alle, überspringen oder umbenennen.
+- Kopieren und Verschieben mit Fortschritt und Abbrechen. Gibt es eine Datei schon, fragt die App nach (mit Größe und Datum beider Dateien): überschreiben, alle, überspringen oder umbenennen.
+  Die alte Datei wird erst ersetzt, wenn die neue vollständig da ist, auch bei Abbruch oder Fehler.
 - **ZIP** packen und entpacken (eigene Umsetzung, auch mehrere Archive auf einmal)
 - Markieren: Symbol antippen, Leertaste, Gruppe per Platzhalter (`*.jpg`), alles, umkehren, **Ordner vergleichen**
 - Suchen nach Namen (Platzhalter) und Inhalt, Ordnergrößen, Eigenschaften, versteckte Dateien
@@ -112,5 +113,5 @@ zeigt das iPad alle Befehle an.
 
 Ohne Mac: Jeder Push auf `main` baut über GitHub Actions (macOS-Rechner) die unsignierte IPA und das Swift-Playground-Paket.
 Dazu kommt `source.json` für SideStore. Die App wird im iPad-Simulator durchgetestet, mit Bildschirmfotos auf dem Zweig
-`ci-results`. Alles landet im Release `latest`. Das Xcode-Projekt entsteht mit
+`ci-results`. Nur wenn alle Tests und das Playground-Paket in Ordnung sind, landet alles im Release `latest`. Das Xcode-Projekt entsteht mit
 [XcodeGen](https://github.com/yonaskolb/XcodeGen) aus `project.yml`, das Playground-Paket mit `scripts/make_playground.py`.

@@ -30,6 +30,7 @@ struct TransferDialog {
 
 struct ConflictDialog {
     var name: String
+    var detail: String
     var resolve: (ConflictChoice) -> Void
 }
 

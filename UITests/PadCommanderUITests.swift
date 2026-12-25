@@ -103,6 +103,15 @@ final class PadCommanderUITests: XCTestCase {
         wait("row-R-Wiese.png")
         shot("05-kopiert")
 
+        // Noch einmal kopieren: Nachfrage mit Groesse und Datum, Abbrechen laesst alles stehen
+        wait("row-L-Berge.png").tap()
+        wait("fkey-F5").tap()
+        wait("dialog-ok").tap()
+        wait("conflict-5")
+        shot("05b-konflikt")
+        el("conflict-5").tap()
+        wait("row-R-Berge.png")
+
         // F7 Neuer Ordner
         wait("row-R-Bericht.pdf").tap()
         wait("fkey-F7").tap()
