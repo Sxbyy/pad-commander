@@ -135,6 +135,69 @@ final class FileOpsTests: XCTestCase {
         XCTAssertEqual(try names(a.appendingPathComponent("o")), [".foto.jpg.icloud"])
     }
 
+    /// "....icloud" und "...icloud" duerfen nie als ".." oder "." gelesen werden.
+    func testPunktnamenTreffenNieDenOrdner() async throws {
+        let o = a.appendingPathComponent("o")
+        for raw in ["....icloud", "...icloud"] {
+            try put(a.appendingPathComponent("eltern.txt"), "eltern")
+            try put(o.appendingPathComponent("nachbar.txt"), "nachbar")
+            try put(o.appendingPathComponent(raw), "punkte")
+            let both = [raw, "nachbar.txt"].sorted()
+            func listed() throws -> [URL] {
+                try Lister.list(o, showHidden: true).filter { $0.name != "nachbar.txt" }.map { $0.url }
+            }
+            func assertUntouched(_ inside: [String], line: UInt = #line) throws {
+                XCTAssertEqual(try names(o), inside, raw, line: line)
+                XCTAssertEqual(try names(a), ["eltern.txt", "o"], raw, line: line)
+                XCTAssertEqual(read(o.appendingPathComponent("nachbar.txt")), "nachbar", raw, line: line)
+                XCTAssertEqual(read(a.appendingPathComponent("eltern.txt")), "eltern", raw, line: line)
+            }
+            XCTAssertEqual(try listed().map { $0.lastPathComponent }, [raw])
+
+            // Kopieren: einzeln und als Ordner
+            try await job(.copy, try listed(), to: b).run()
+            try await job(.copy, [o], to: b).run()
+            XCTAssertEqual(try names(b), [raw, "o"].sorted())
+            XCTAssertEqual(try names(b.appendingPathComponent("o")), both)
+            try assertUntouched(both)
+
+            // ZIP hin und zurueck
+            let zip = b.appendingPathComponent("o.zip")
+            try ZipJob(sources: [o], output: zip).run()
+            try UnzipJob(archive: zip, target: b.appendingPathComponent("aus")).run()
+            XCTAssertEqual(try names(b.appendingPathComponent("aus")), ["o"])
+            XCTAssertEqual(try names(b.appendingPathComponent("aus/o")), both)
+            try assertUntouched(both)
+
+            // Loeschen
+            try DeleteJob(urls: try listed()).run()
+            try assertUntouched(["nachbar.txt"])
+
+            // Verschieben: einzeln, dann durch Zusammenfuehren mit einem vorhandenen Ordner
+            try put(o.appendingPathComponent(raw), "punkte")
+            try await job(.move, try listed(), to: b).run()
+            XCTAssertEqual(read(b.appendingPathComponent(raw)), "punkte")
+            try assertUntouched(["nachbar.txt"])
+            try put(o.appendingPathComponent(raw), "punkte")
+            try await job(.move, [o], to: b).run()
+            XCTAssertEqual(try names(b.appendingPathComponent("o")), both)
+            XCTAssertEqual(try names(a), ["eltern.txt"])
+
+            for u in try names(b) { try fm.removeItem(at: b.appendingPathComponent(u)) }
+        }
+    }
+
+    /// Eine echte Datei neben einem gleichnamigen Platzhalter darf nicht mit ihm verwechselt werden.
+    func testPlatzhalterNebenEchterDatei() throws {
+        try put(a.appendingPathComponent("x.txt"), "echt")
+        try put(a.appendingPathComponent(".x.txt.icloud"), "platzhalter")
+        XCTAssertEqual(try FileOps.children(a).map { $0.lastPathComponent }.sorted(), [".x.txt.icloud", "x.txt"])
+    }
+
+    func testUngueltigeNamen() {
+        for n in ["", ".", "..", " .. ", "a/b", "../a"] { XCTAssertNil(FileOps.validName(n), n) }
+    }
+
     func testZipHinUndZurueck() throws {
         try put(a.appendingPathComponent("o/1.txt"), String(repeating: "Zeile\n", count: 5000))
         try put(a.appendingPathComponent("o/unter/ä.txt"), "Umlaut")

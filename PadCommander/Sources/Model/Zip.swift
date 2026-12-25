@@ -360,7 +360,7 @@ extension AppModel {
     func unpack(_ items: [FileItem], into panel: PanelModel) {
         guard let dir = panel.dir, !items.isEmpty else { return }
         let jobs: [(URL, UnzipJob)] = items.map { item in
-            (item.url, UnzipJob(archive: item.url, target: FileOps.uniqueURL(dir.appendingPathComponent(item.baseName, isDirectory: true))))
+            (item.url, UnzipJob(archive: item.url, target: FileOps.uniqueURL(dir.appendingPathComponent(FileOps.validName(item.baseName) ?? "Archiv", isDirectory: true))))
         }
         let select = jobs.last?.1.target.lastPathComponent
         run(title: "Entpacken", cancel: { jobs.forEach { $0.1.cancel() } }, select: select, in: panel) { [weak self] in

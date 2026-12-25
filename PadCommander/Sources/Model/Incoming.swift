@@ -90,7 +90,7 @@ extension AppModel {
                     return
                 }
                 // Der Name kommt aus einer anderen App und darf nicht in andere Ordner zeigen
-                var fileName = (name ?? url.lastPathComponent).replacingOccurrences(of: "/", with: "-")
+                var fileName = name.flatMap { FileOps.validName($0.replacingOccurrences(of: "/", with: "-")) } ?? url.lastPathComponent
                 if (fileName as NSString).pathExtension.isEmpty, !url.pathExtension.isEmpty {
                     fileName += "." + url.pathExtension
                 }

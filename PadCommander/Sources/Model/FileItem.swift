@@ -95,7 +95,7 @@ enum Lister {
         var out: [FileItem] = []
         out.reserveCapacity(names.count)
         for raw in names {
-            let cloudName = FileOps.cloudName(raw)
+            let cloudName = FileOps.cloudName(raw, in: dir)
             let cloudOnly = cloudName != nil
             let name = cloudName ?? raw
             let stored = dir.appendingPathComponent(raw)

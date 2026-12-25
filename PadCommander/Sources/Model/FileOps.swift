@@ -42,9 +42,13 @@ enum FileOps {
     }
 
     /// iCloud legt fuer nicht geladene Dateien ".Name.icloud" an. Gibt "Name" zurueck, sonst nil.
-    static func cloudName(_ raw: String) -> String? {
+    /// "....icloud" ergaebe ".." und damit den uebergeordneten Ordner: solche Dateien behalten ihren rohen Namen,
+    /// ebenso, wenn es "Name" daneben wirklich gibt.
+    static func cloudName(_ raw: String, in dir: URL) -> String? {
         guard raw.hasPrefix("."), raw.hasSuffix(".icloud"), raw.count > 8 else { return nil }
-        return String(raw.dropFirst().dropLast(7))
+        let name = String(raw.dropFirst().dropLast(7))
+        if name == "." || name == ".." || name.contains("/") { return nil }
+        return FileManager.default.fileExists(atPath: dir.appendingPathComponent(name).path) ? nil : name
     }
 
     /// Der Eintrag, der wirklich im Ordner steht: die Datei selbst oder ihr iCloud-Platzhalter.
@@ -57,14 +61,15 @@ enum FileOps {
 
     /// Ordnerinhalt mit den echten Namen (Platzhalter erscheinen als die Datei, fuer die sie stehen).
     static func children(_ dir: URL) throws -> [URL] {
-        try FileManager.default.contentsOfDirectory(atPath: dir.path).map { dir.appendingPathComponent(cloudName($0) ?? $0) }
+        try FileManager.default.contentsOfDirectory(atPath: dir.path).map { dir.appendingPathComponent(cloudName($0, in: dir) ?? $0) }
     }
 
     static func hasPlaceholder(_ url: URL) -> Bool {
         guard isDir(url) else { return onDisk(url) != url }
         guard let en = FileManager.default.enumerator(atPath: url.path) else { return false }
         while let p = en.nextObject() as? String {
-            if cloudName((p as NSString).lastPathComponent) != nil { return true }
+            let u = url.appendingPathComponent(p)
+            if cloudName(u.lastPathComponent, in: u.deletingLastPathComponent()) != nil { return true }
         }
         return false
     }
