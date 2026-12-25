@@ -1,0 +1,885 @@
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-25 23:46:38.527669+0000 PadCommander[11775:38940] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-25 23:47:25.716025+0000 PadCommander[11775:38940] fopen failed for data file: errno = 2 (No such file or directory)
+Test Suite 'All tests' started at 2026-12-25 23:47:32.548.
+Test Suite 'PadCommanderTests.xctest' started at 2026-12-25 23:47:32.550.
+Test Suite 'FileOpsTests' started at 2026-12-25 23:47:32.550.
+Test Case '-[PadCommanderTests.FileOpsTests testAbbruchLaesstAltesStehen]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testAbbruchLaesstAltesStehen]' passed (0.076 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testAbbruchNachDerNachfrage]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testAbbruchNachDerNachfrage]' passed (0.007 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testBeschaedigtesZip]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testBeschaedigtesZip]' passed (0.026 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testDateiErsetztKeinenOrdner]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testDateiErsetztKeinenOrdner]' passed (0.005 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testICloudPlatzhalterBleibt]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testICloudPlatzhalterBleibt]' passed (0.082 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testKopieImSelbenOrdner]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testKopieImSelbenOrdner]' passed (0.015 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testNichtInSichSelbst]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testNichtInSichSelbst]' passed (0.006 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testNichtLesbareQuelle]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testNichtLesbareQuelle]' passed (0.011 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testOrdnerErsetztDatei]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testOrdnerErsetztDatei]' passed (0.036 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testPlatzhalterNebenEchterDatei]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testPlatzhalterNebenEchterDatei]' passed (0.006 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testPunktnamenTreffenNieDenOrdner]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testPunktnamenTreffenNieDenOrdner]' passed (0.228 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testTrennerMitKombinationszeichen]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testTrennerMitKombinationszeichen]' passed (0.023 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testUeberschreiben]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testUeberschreiben]' passed (0.026 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testUngueltigeNamen]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testUngueltigeNamen]' passed (0.003 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testZipHinUndZurueck]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testZipHinUndZurueck]' passed (0.024 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testZipMitAusbruch]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testZipMitAusbruch]' passed (0.035 seconds).
+Test Case '-[PadCommanderTests.FileOpsTests testZusammenfuehrenMitUeberspringen]' started.
+Test Case '-[PadCommanderTests.FileOpsTests testZusammenfuehrenMitUeberspringen]' passed (0.017 seconds).
+Test Suite 'FileOpsTests' passed at 2026-12-25 23:47:33.183.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.627 (0.633) seconds
+Test Suite 'PadCommanderTests.xctest' passed at 2026-12-25 23:47:33.183.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.627 (0.633) seconds
+Test Suite 'All tests' passed at 2026-12-25 23:47:33.184.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.627 (0.636) seconds
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-25 23:47:48.542.
+Test Suite 'PadCommanderUITests.xctest' started at 2026-12-25 23:47:48.543.
+Test Suite 'PadCommanderUITests' started at 2026-12-25 23:47:48.544.
+Test Case '-[PadCommanderUITests.PadCommanderUITests testRundgang]' started.
+    t =     0.00s Start Test at 2026-12-25 23:47:48.546
+    t =     1.37s Set Up
+    t =     1.39s     Setting device orientation to Landscape Left
+    t =     1.45s         Device orientation changed to Landscape Left
+    t =     1.80s         Interface orientation changed to Landscape Right
+    t =     9.12s         Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     9.27s         Wait for com.apple.springboard to idle
+    t =     9.44s     Open de.sxbyy.padcommander
+    t =     9.44s         Launch de.sxbyy.padcommander
+    t =    12.67s             Setting up automation session
+    t =    16.22s             Wait for de.sxbyy.padcommander to idle
+    t =    19.98s Waiting 20.0s for "row-L-Bilder" Any to exist
+    t =    21.01s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Bilder" Any`
+    t =    21.01s         Checking existence of `"row-L-Bilder" Any`
+    t =    25.97s Added attachment named '01-start'
+    t =    25.97s Waiting 8.0s for "row-L-Bilder" Any to exist
+    t =    26.98s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Bilder" Any`
+    t =    26.98s         Checking existence of `"row-L-Bilder" Any`
+    t =    28.10s Double tap "row-L-Bilder" Any
+    t =    28.10s     Wait for de.sxbyy.padcommander to idle
+    t =    28.10s     Find the "row-L-Bilder" Any
+    t =    29.65s     Check for interrupting elements affecting "row-L-Bilder" StaticText
+    t =    29.91s         Wait for com.apple.springboard to idle
+    t =    30.11s     Synthesize event
+    t =    30.75s     Wait for de.sxbyy.padcommander to idle
+    t =    30.76s Waiting 8.0s for "row-L-Berge.png" Any to exist
+    t =    31.80s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Berge.png" Any`
+    t =    31.80s         Checking existence of `"row-L-Berge.png" Any`
+    t =    34.20s Added attachment named '02-bilder'
+    t =    34.21s Waiting 8.0s for "row-L-Berge.png" Any to exist
+    t =    35.21s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Berge.png" Any`
+    t =    35.21s         Checking existence of `"row-L-Berge.png" Any`
+    t =    36.46s Tap "row-L-Berge.png" Any[0.00, 0.50] -> (16.0, 0.0)
+    t =    36.46s     Wait for de.sxbyy.padcommander to idle
+    t =    36.47s     Find the "row-L-Berge.png" Any
+    t =    37.84s     Check for interrupting elements affecting "row-L-Berge.png" StaticText
+    t =    38.03s         Wait for com.apple.springboard to idle
+    t =    38.25s     Synthesize event
+    t =    38.25s         Find the "row-L-Berge.png" StaticText
+    t =    40.06s         Find the "row-L-Berge.png" StaticText
+    t =    42.86s         Find the "row-L-Berge.png" StaticText
+    t =    45.36s     Wait for de.sxbyy.padcommander to idle
+    t =    45.37s Waiting 8.0s for "row-L-Wiese.png" Any to exist
+    t =    46.40s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Wiese.png" Any`
+    t =    46.40s         Checking existence of `"row-L-Wiese.png" Any`
+    t =    47.81s Tap "row-L-Wiese.png" Any[0.00, 0.50] -> (16.0, 0.0)
+    t =    47.81s     Wait for de.sxbyy.padcommander to idle
+    t =    47.81s     Find the "row-L-Wiese.png" Any
+    t =    49.93s     Check for interrupting elements affecting "row-L-Wiese.png" StaticText
+    t =    50.12s         Wait for com.apple.springboard to idle
+    t =    50.49s     Synthesize event
+    t =    50.49s         Find the "row-L-Wiese.png" StaticText
+    t =    53.23s         Find the "row-L-Wiese.png" StaticText
+    t =    55.84s         Find the "row-L-Wiese.png" StaticText
+    t =    58.60s     Wait for de.sxbyy.padcommander to idle
+    t =    60.00s Added attachment named '03-markiert'
+    t =    60.00s Waiting 8.0s for "fkey-F5" Any to exist
+    t =    61.05s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F5" Any`
+    t =    61.05s         Checking existence of `"fkey-F5" Any`
+    t =    61.28s Tap "fkey-F5" Any
+    t =    61.28s     Wait for de.sxbyy.padcommander to idle
+    t =    61.29s     Find the "fkey-F5" Any
+    t =    62.53s     Check for interrupting elements affecting "fkey-F5" Button
+    t =    62.64s         Wait for com.apple.springboard to idle
+    t =    62.71s     Synthesize event
+    t =    63.01s     Wait for de.sxbyy.padcommander to idle
+    t =    65.84s Waiting 8.0s for "dialog-ok" Any to exist
+    t =    66.86s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-ok" Any`
+    t =    66.87s         Checking existence of `"dialog-ok" Any`
+    t =    72.30s Added attachment named '04-kopieren-dialog'
+    t =    72.30s Tap "dialog-ok" Any
+    t =    72.30s     Wait for de.sxbyy.padcommander to idle
+    t =    72.42s     Find the "dialog-ok" Any
+    t =    74.49s     Check for interrupting elements affecting "dialog-ok" Button
+    t =    74.69s         Wait for com.apple.springboard to idle
+    t =    74.84s     Synthesize event
+    t =    75.28s     Wait for de.sxbyy.padcommander to idle
+    t =    75.39s Waiting 15.0s for "row-R-Berge.png" Any to exist
+    t =    76.40s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Berge.png" Any`
+    t =    76.40s         Checking existence of `"row-R-Berge.png" Any`
+    t =    80.16s Waiting 8.0s for "row-R-Wiese.png" Any to exist
+    t =    81.20s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Wiese.png" Any`
+    t =    81.20s         Checking existence of `"row-R-Wiese.png" Any`
+    t =    83.49s Added attachment named '05-kopiert'
+    t =    83.49s Waiting 8.0s for "row-L-Berge.png" Any to exist
+    t =    84.52s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Berge.png" Any`
+    t =    84.52s         Checking existence of `"row-L-Berge.png" Any`
+    t =    85.50s Tap "row-L-Berge.png" Any
+    t =    85.50s     Wait for de.sxbyy.padcommander to idle
+    t =    85.52s     Find the "row-L-Berge.png" Any
+    t =    86.34s     Check for interrupting elements affecting "row-L-Berge.png" StaticText
+    t =    86.47s         Wait for com.apple.springboard to idle
+    t =    86.59s     Synthesize event
+    t =    86.89s     Wait for de.sxbyy.padcommander to idle
+    t =    86.90s Waiting 8.0s for "fkey-F5" Any to exist
+    t =    87.92s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F5" Any`
+    t =    87.92s         Checking existence of `"fkey-F5" Any`
+    t =    88.18s Tap "fkey-F5" Any
+    t =    88.18s     Wait for de.sxbyy.padcommander to idle
+    t =    88.19s     Find the "fkey-F5" Any
+    t =    88.35s     Check for interrupting elements affecting "fkey-F5" Button
+    t =    88.51s         Wait for com.apple.springboard to idle
+    t =    88.74s     Synthesize event
+    t =    89.04s     Wait for de.sxbyy.padcommander to idle
+    t =    89.64s Waiting 8.0s for "dialog-ok" Any to exist
+    t =    90.72s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-ok" Any`
+    t =    90.72s         Checking existence of `"dialog-ok" Any`
+    t =    91.52s Tap "dialog-ok" Any
+    t =    91.52s     Wait for de.sxbyy.padcommander to idle
+    t =    91.52s     Find the "dialog-ok" Any
+    t =    92.30s     Check for interrupting elements affecting "dialog-ok" Button
+    t =    92.45s         Wait for com.apple.springboard to idle
+    t =    92.57s     Synthesize event
+    t =    92.94s     Wait for de.sxbyy.padcommander to idle
+    t =    93.03s Waiting 8.0s for "conflict-5" Any to exist
+    t =    94.07s     Checking `Expect predicate `existsNoRetry == 1` for object "conflict-5" Any`
+    t =    94.07s         Checking existence of `"conflict-5" Any`
+    t =    96.24s Added attachment named '05b-konflikt'
+    t =    96.24s Tap "conflict-5" Any
+    t =    96.24s     Wait for de.sxbyy.padcommander to idle
+    t =    96.25s     Find the "conflict-5" Any
+    t =    96.83s     Check for interrupting elements affecting "conflict-5" Button
+    t =    96.97s         Wait for com.apple.springboard to idle
+    t =    97.08s     Synthesize event
+    t =    97.39s     Wait for de.sxbyy.padcommander to idle
+    t =    97.40s Waiting 8.0s for "row-R-Berge.png" Any to exist
+    t =    98.42s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Berge.png" Any`
+    t =    98.42s         Checking existence of `"row-R-Berge.png" Any`
+    t =    98.86s Waiting 8.0s for "row-R-Bericht.pdf" Any to exist
+    t =    99.92s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bericht.pdf" Any`
+    t =    99.92s         Checking existence of `"row-R-Bericht.pdf" Any`
+    t =   100.45s Tap "row-R-Bericht.pdf" Any
+    t =   100.45s     Wait for de.sxbyy.padcommander to idle
+    t =   100.46s     Find the "row-R-Bericht.pdf" Any
+    t =   101.01s     Check for interrupting elements affecting "row-R-Bericht.pdf" StaticText
+    t =   101.13s         Wait for com.apple.springboard to idle
+    t =   101.20s     Synthesize event
+    t =   101.51s     Wait for de.sxbyy.padcommander to idle
+    t =   101.52s Waiting 8.0s for "fkey-F7" Any to exist
+    t =   102.55s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F7" Any`
+    t =   102.55s         Checking existence of `"fkey-F7" Any`
+    t =   103.02s Tap "fkey-F7" Any
+    t =   103.02s     Wait for de.sxbyy.padcommander to idle
+    t =   103.05s     Find the "fkey-F7" Any
+    t =   103.36s     Check for interrupting elements affecting "fkey-F7" Button
+    t =   103.54s         Wait for com.apple.springboard to idle
+    t =   103.73s     Synthesize event
+    t =   104.21s     Wait for de.sxbyy.padcommander to idle
+    t =   105.12s Waiting 5.0s for "dialog-field" TextField to exist
+    t =   106.14s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-field" TextField`
+    t =   106.14s         Checking existence of `"dialog-field" TextField`
+    t =   106.44s Type 'Testordner' into "dialog-field" TextField
+    t =   106.44s     Wait for de.sxbyy.padcommander to idle
+    t =   106.45s     Find the "dialog-field" TextField
+    t =   106.65s     Check for interrupting elements affecting "dialog-field" TextField
+    t =   106.83s         Wait for com.apple.springboard to idle
+    t =   106.89s     Synthesize event
+    t =   107.28s     Wait for de.sxbyy.padcommander to idle
+    t =   107.29s Tap "dialog-ok" Any
+    t =   107.29s     Wait for de.sxbyy.padcommander to idle
+    t =   107.31s     Find the "dialog-ok" Any
+    t =   108.22s     Check for interrupting elements affecting "dialog-ok" Button
+    t =   108.38s         Wait for com.apple.springboard to idle
+    t =   108.49s     Synthesize event
+    t =   108.88s     Wait for de.sxbyy.padcommander to idle
+    t =   108.93s Waiting 8.0s for "row-R-Testordner" Any to exist
+    t =   109.99s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Testordner" Any`
+    t =   109.99s         Checking existence of `"row-R-Testordner" Any`
+    t =   112.25s Added attachment named '06-neuer-ordner'
+    t =   112.26s Waiting 8.0s for "row-R-Notizen.txt" Any to exist
+    t =   113.27s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Notizen.txt" Any`
+    t =   113.27s         Checking existence of `"row-R-Notizen.txt" Any`
+    t =   113.79s Tap "row-R-Notizen.txt" Any
+    t =   113.79s     Wait for de.sxbyy.padcommander to idle
+    t =   113.80s     Find the "row-R-Notizen.txt" Any
+    t =   114.30s     Check for interrupting elements affecting "row-R-Notizen.txt" StaticText
+    t =   114.43s         Wait for com.apple.springboard to idle
+    t =   114.52s     Synthesize event
+    t =   114.83s     Wait for de.sxbyy.padcommander to idle
+    t =   114.84s Waiting 8.0s for "fkey-F4" Any to exist
+    t =   115.92s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F4" Any`
+    t =   115.92s         Checking existence of `"fkey-F4" Any`
+    t =   116.10s Tap "fkey-F4" Any
+    t =   116.11s     Wait for de.sxbyy.padcommander to idle
+    t =   116.11s     Find the "fkey-F4" Any
+    t =   116.27s     Check for interrupting elements affecting "fkey-F4" Button
+    t =   116.37s         Wait for com.apple.springboard to idle
+    t =   116.45s     Synthesize event
+    t =   116.76s     Wait for de.sxbyy.padcommander to idle
+    t =   117.23s Waiting 8.0s for "editor-close" Any to exist
+    t =   118.32s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-close" Any`
+    t =   118.32s         Checking existence of `"editor-close" Any`
+    t =   120.24s Added attachment named '07-editor'
+    t =   120.24s Tap "editor-close" Any
+    t =   120.24s     Wait for de.sxbyy.padcommander to idle
+    t =   120.24s     Find the "editor-close" Any
+    t =   120.75s     Check for interrupting elements affecting "editor-close" Other
+    t =   120.93s         Wait for com.apple.springboard to idle
+    t =   121.03s     Synthesize event
+    t =   121.36s     Wait for de.sxbyy.padcommander to idle
+    t =   122.87s Waiting 8.0s for "row-R-Bericht.pdf" Any to exist
+    t =   123.87s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bericht.pdf" Any`
+    t =   123.87s         Checking existence of `"row-R-Bericht.pdf" Any`
+    t =   124.80s Tap "row-R-Bericht.pdf" Any
+    t =   124.80s     Wait for de.sxbyy.padcommander to idle
+    t =   124.81s     Find the "row-R-Bericht.pdf" Any
+    t =   125.73s     Check for interrupting elements affecting "row-R-Bericht.pdf" StaticText
+    t =   125.89s         Wait for com.apple.springboard to idle
+    t =   126.01s     Synthesize event
+    t =   126.38s     Wait for de.sxbyy.padcommander to idle
+    t =   126.38s Waiting 8.0s for "fkey-F3" Any to exist
+    t =   127.38s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F3" Any`
+    t =   127.38s         Checking existence of `"fkey-F3" Any`
+    t =   127.69s Tap "fkey-F3" Any
+    t =   127.69s     Wait for de.sxbyy.padcommander to idle
+    t =   127.69s     Find the "fkey-F3" Any
+    t =   127.93s     Check for interrupting elements affecting "fkey-F3" Button
+    t =   128.08s         Wait for com.apple.springboard to idle
+    t =   128.20s     Synthesize event
+    t =   128.52s     Wait for de.sxbyy.padcommander to idle
+    t =   135.70s Added attachment named '08-vorschau'
+    t =   135.71s Waiting 3.0s for "Done" Button to exist
+    t =   136.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   136.80s         Checking existence of `"Done" Button`
+    t =   138.44s Tap "Done" Button
+    t =   138.44s     Wait for de.sxbyy.padcommander to idle
+    t =   138.61s     Find the "Done" Button
+    t =   140.33s     Check for interrupting elements affecting "QLOverlayDoneButtonAccessibilityIdentifier" Button
+    t =   140.59s         Wait for com.apple.springboard to idle
+    t =   140.68s     Synthesize event
+    t =   141.09s     Wait for de.sxbyy.padcommander to idle
+    t =   145.52s Added attachment named '08b-zurueck'
+    t =   145.52s Waiting 8.0s for "row-R-Testordner" Any to exist
+    t =   146.55s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Testordner" Any`
+    t =   146.55s         Checking existence of `"row-R-Testordner" Any`
+    t =   149.92s Tap "row-R-Testordner" Any
+    t =   149.92s     Wait for de.sxbyy.padcommander to idle
+    t =   149.92s     Find the "row-R-Testordner" Any
+    t =   151.97s     Check for interrupting elements affecting "row-R-Testordner" StaticText
+    t =   152.12s         Wait for com.apple.springboard to idle
+    t =   152.29s     Synthesize event
+    t =   152.63s     Wait for de.sxbyy.padcommander to idle
+    t =   152.63s Waiting 8.0s for "fkey-F8" Any to exist
+    t =   153.65s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F8" Any`
+    t =   153.65s         Checking existence of `"fkey-F8" Any`
+    t =   154.23s Tap "fkey-F8" Any
+    t =   154.23s     Wait for de.sxbyy.padcommander to idle
+    t =   154.23s     Find the "fkey-F8" Any
+    t =   154.86s     Check for interrupting elements affecting "fkey-F8" Button
+    t =   154.96s         Wait for com.apple.springboard to idle
+    t =   155.06s     Synthesize event
+    t =   155.39s     Wait for de.sxbyy.padcommander to idle
+    t =   155.39s Waiting 8.0s for "dialog-ok" Any to exist
+    t =   156.43s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-ok" Any`
+    t =   156.43s         Checking existence of `"dialog-ok" Any`
+    t =   158.02s Added attachment named '09-loeschen'
+    t =   158.02s Tap "dialog-ok" Any
+    t =   158.02s     Wait for de.sxbyy.padcommander to idle
+    t =   158.03s     Find the "dialog-ok" Any
+    t =   158.27s     Check for interrupting elements affecting "dialog-ok" Button
+    t =   158.40s         Wait for com.apple.springboard to idle
+    t =   158.51s     Synthesize event
+    t =   158.81s     Wait for de.sxbyy.padcommander to idle
+    t =   160.82s Checking existence of `"row-R-Testordner" Any`
+    t =   162.34s Waiting 8.0s for "row-L-Sonnenuntergang.png" Any to exist
+    t =   163.34s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Sonnenuntergang.png" Any`
+    t =   163.34s         Checking existence of `"row-L-Sonnenuntergang.png" Any`
+    t =   164.35s Tap "row-L-Sonnenuntergang.png" Any
+    t =   164.35s     Wait for de.sxbyy.padcommander to idle
+    t =   164.36s     Find the "row-L-Sonnenuntergang.png" Any
+    t =   165.80s     Check for interrupting elements affecting "row-L-Sonnenuntergang.png" StaticText
+    t =   165.97s         Wait for com.apple.springboard to idle
+    t =   166.17s     Synthesize event
+    t =   166.51s     Wait for de.sxbyy.padcommander to idle
+    t =   166.52s Waiting 8.0s for "tool-markall" Any to exist
+    t =   167.55s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-markall" Any`
+    t =   167.55s         Checking existence of `"tool-markall" Any`
+    t =   169.82s Tap "tool-markall" Any
+    t =   169.82s     Wait for de.sxbyy.padcommander to idle
+    t =   169.83s     Find the "tool-markall" Any
+    t =   171.52s     Check for interrupting elements affecting "tool-markall" Button
+    t =   171.65s         Wait for com.apple.springboard to idle
+    t =   171.81s     Synthesize event
+    t =   172.12s     Wait for de.sxbyy.padcommander to idle
+    t =   172.24s Waiting 8.0s for "tool-pack" Any to exist
+    t =   173.25s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-pack" Any`
+    t =   173.25s         Checking existence of `"tool-pack" Any`
+    t =   174.53s Tap "tool-pack" Any
+    t =   174.53s     Wait for de.sxbyy.padcommander to idle
+    t =   174.54s     Find the "tool-pack" Any
+    t =   175.46s     Check for interrupting elements affecting "tool-pack" Button
+    t =   175.58s         Wait for com.apple.springboard to idle
+    t =   175.70s     Synthesize event
+    t =   176.05s     Wait for de.sxbyy.padcommander to idle
+    t =   176.92s Waiting 8.0s for "dialog-ok" Any to exist
+    t =   177.99s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-ok" Any`
+    t =   177.99s         Checking existence of `"dialog-ok" Any`
+    t =   180.78s Added attachment named '10-packen'
+    t =   180.78s Tap "dialog-ok" Any
+    t =   180.78s     Wait for de.sxbyy.padcommander to idle
+    t =   180.79s     Find the "dialog-ok" Any
+    t =   181.74s     Check for interrupting elements affecting "dialog-ok" Button
+    t =   181.93s         Wait for com.apple.springboard to idle
+    t =   182.02s     Synthesize event
+    t =   182.40s     Wait for de.sxbyy.padcommander to idle
+    t =   182.72s Waiting 15.0s for "row-R-Bilder.zip" Any to exist
+    t =   183.97s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bilder.zip" Any`
+    t =   183.97s         Checking existence of `"row-R-Bilder.zip" Any`
+    t =   184.69s Waiting 8.0s for "row-R-Bilder.zip" Any to exist
+    t =   185.73s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bilder.zip" Any`
+    t =   185.73s         Checking existence of `"row-R-Bilder.zip" Any`
+    t =   186.47s Double tap "row-R-Bilder.zip" Any
+    t =   186.47s     Wait for de.sxbyy.padcommander to idle
+    t =   186.48s     Find the "row-R-Bilder.zip" Any
+    t =   187.08s     Check for interrupting elements affecting "row-R-Bilder.zip" StaticText
+    t =   187.18s         Wait for com.apple.springboard to idle
+    t =   187.28s     Synthesize event
+    t =   187.67s     Wait for de.sxbyy.padcommander to idle
+    t =   187.68s Waiting 8.0s for "dialog-ok" Any to exist
+    t =   188.72s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-ok" Any`
+    t =   188.72s         Checking existence of `"dialog-ok" Any`
+    t =   189.20s Tap "dialog-ok" Any
+    t =   189.20s     Wait for de.sxbyy.padcommander to idle
+    t =   189.21s     Find the "dialog-ok" Any
+    t =   189.56s     Check for interrupting elements affecting "dialog-ok" Button
+    t =   189.71s         Wait for com.apple.springboard to idle
+    t =   189.82s     Synthesize event
+    t =   190.15s     Wait for de.sxbyy.padcommander to idle
+    t =   190.17s Waiting 15.0s for "row-R-Bilder" Any to exist
+    t =   191.21s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bilder" Any`
+    t =   191.22s         Checking existence of `"row-R-Bilder" Any`
+    t =   193.77s Added attachment named '11-entpackt'
+    t =   193.77s Waiting 8.0s for "row-R-Bilder" Any to exist
+    t =   194.80s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Bilder" Any`
+    t =   194.80s         Checking existence of `"row-R-Bilder" Any`
+    t =   195.42s Double tap "row-R-Bilder" Any
+    t =   195.42s     Wait for de.sxbyy.padcommander to idle
+    t =   195.42s     Find the "row-R-Bilder" Any
+    t =   196.02s     Check for interrupting elements affecting "row-R-Bilder" StaticText
+    t =   196.14s         Wait for com.apple.springboard to idle
+    t =   196.23s     Synthesize event
+    t =   196.58s     Wait for de.sxbyy.padcommander to idle
+    t =   196.58s Waiting 8.0s for "row-R-Berge.png" Any to exist
+    t =   197.60s     Checking `Expect predicate `existsNoRetry == 1` for object "row-R-Berge.png" Any`
+    t =   197.61s         Checking existence of `"row-R-Berge.png" Any`
+    t =   199.61s Added attachment named '12-entpackt-inhalt'
+    t =   199.61s Waiting 8.0s for "tool-theme" Any to exist
+    t =   200.63s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-theme" Any`
+    t =   200.64s         Checking existence of `"tool-theme" Any`
+    t =   201.18s Tap "tool-theme" Any
+    t =   201.18s     Wait for de.sxbyy.padcommander to idle
+    t =   201.18s     Find the "tool-theme" Any
+    t =   201.60s     Check for interrupting elements affecting "tool-theme" Button
+    t =   201.76s         Wait for com.apple.springboard to idle
+    t =   201.90s     Synthesize event
+    t =   202.21s     Wait for de.sxbyy.padcommander to idle
+    t =   204.18s Added attachment named '13-nacht'
+    t =   204.18s Setting device orientation to Portrait
+    t =   204.21s     Device orientation changed to Portrait
+    t =   204.54s     Interface orientation changed to Portrait
+    t =   206.96s     Wait for de.sxbyy.padcommander to idle
+    t =   207.04s     Wait for com.apple.springboard to idle
+    t =   209.70s Added attachment named '14-hochkant-nacht'
+    t =   209.71s Waiting 8.0s for "tool-theme" Any to exist
+    t =   210.71s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-theme" Any`
+    t =   210.71s         Checking existence of `"tool-theme" Any`
+    t =   211.36s Tap "tool-theme" Any
+    t =   211.36s     Wait for de.sxbyy.padcommander to idle
+    t =   211.36s     Find the "tool-theme" Any
+    t =   211.81s     Check for interrupting elements affecting "tool-theme" Button
+    t =   211.95s         Wait for com.apple.springboard to idle
+    t =   212.03s     Synthesize event
+    t =   212.34s     Wait for de.sxbyy.padcommander to idle
+    t =   213.82s Added attachment named '15-hochkant-klassisch'
+    t =   213.82s Setting device orientation to Landscape Left
+    t =   213.83s     Device orientation changed to Landscape Left
+    t =   213.95s     Interface orientation changed to Landscape Right
+    t =   214.50s     Wait for de.sxbyy.padcommander to idle
+    t =   214.96s     Wait for com.apple.springboard to idle
+    t =   216.09s Waiting 8.0s for "tool-search" Any to exist
+    t =   217.12s     Checking `Expect predicate `existsNoRetry == 1` for object "tool-search" Any`
+    t =   217.12s         Checking existence of `"tool-search" Any`
+    t =   217.73s Tap "tool-search" Any
+    t =   217.73s     Wait for de.sxbyy.padcommander to idle
+    t =   217.73s     Find the "tool-search" Any
+    t =   218.36s     Check for interrupting elements affecting "tool-search" Button
+    t =   218.49s         Wait for com.apple.springboard to idle
+    t =   218.57s     Synthesize event
+    t =   218.90s     Wait for de.sxbyy.padcommander to idle
+    t =   219.86s Waiting 8.0s for "search-start" Any to exist
+    t =   220.92s     Checking `Expect predicate `existsNoRetry == 1` for object "search-start" Any`
+    t =   220.92s         Checking existence of `"search-start" Any`
+    t =   222.38s Tap "search-start" Any
+    t =   222.38s     Wait for de.sxbyy.padcommander to idle
+    t =   222.39s     Find the "search-start" Any
+    t =   223.59s     Check for interrupting elements affecting "search-start" Button
+    t =   223.77s         Wait for com.apple.springboard to idle
+    t =   223.89s     Synthesize event
+    t =   224.21s     Wait for de.sxbyy.padcommander to idle
+    t =   228.03s Added attachment named '16-suche'
+    t =   228.03s Tap "Schließen" Button
+    t =   228.03s     Wait for de.sxbyy.padcommander to idle
+    t =   228.04s     Find the "Schließen" Button
+    t =   228.77s     Check for interrupting elements affecting "Schließen" Button
+    t =   228.96s         Wait for com.apple.springboard to idle
+    t =   229.02s     Synthesize event
+    t =   229.35s     Wait for de.sxbyy.padcommander to idle
+    t =   233.21s Added attachment named '17-vor-tastatur'
+    t =   233.22s Type '⇥' key (XCUIKeyboardKeyTab) with no modifiers
+    t =   233.23s     Wait for de.sxbyy.padcommander to idle
+    t =   233.23s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   233.32s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   233.42s         Wait for com.apple.springboard to idle
+    t =   233.48s     Synthesize event
+    t =   234.19s     Wait for de.sxbyy.padcommander to idle
+    t =   235.28s Find the "lastkey" Any
+TASTE[Tab] -> Tasten: Tab 
+    t =   236.99s Added attachment named '17b-nach-tab'
+    t =   236.99s Type '↓' key (XCUIKeyboardKeyDownArrow) with no modifiers
+    t =   236.99s     Wait for de.sxbyy.padcommander to idle
+    t =   237.00s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   237.07s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   237.23s         Wait for com.apple.springboard to idle
+    t =   237.29s     Synthesize event
+    t =   237.66s     Wait for de.sxbyy.padcommander to idle
+    t =   238.67s Find the "lastkey" Any
+TASTE[Down] -> Tasten: Tab Down 
+    t =   238.96s Type ' ' key (XCUIKeyboardKeySpace) with no modifiers
+    t =   238.96s     Wait for de.sxbyy.padcommander to idle
+    t =   238.97s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   239.04s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   239.17s         Wait for com.apple.springboard to idle
+    t =   239.21s     Synthesize event
+    t =   239.56s     Wait for de.sxbyy.padcommander to idle
+    t =   240.62s Find the "lastkey" Any
+TASTE[Space] -> Tasten: Tab Down Space 
+    t =   242.25s Added attachment named '18-tastatur-markiert'
+    t =   242.26s Type 'u' key with modifiers '⌃' (0x04)
+    t =   242.26s     Wait for de.sxbyy.padcommander to idle
+    t =   242.26s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   242.35s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   242.46s         Wait for com.apple.springboard to idle
+    t =   242.50s     Synthesize event
+    t =   242.88s     Wait for de.sxbyy.padcommander to idle
+    t =   243.92s Find the "lastkey" Any
+TASTE[Ctrl+U] -> Tasten: Tab Down Space Ctrl+u 
+    t =   245.51s Added attachment named '19-tastatur-getauscht'
+    t =   245.51s Type '⎋' key (XCUIKeyboardKeyEscape) with no modifiers
+    t =   245.52s     Wait for de.sxbyy.padcommander to idle
+    t =   245.52s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   245.63s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   245.74s         Wait for com.apple.springboard to idle
+    t =   245.78s     Synthesize event
+    t =   246.07s     Wait for de.sxbyy.padcommander to idle
+    t =   247.10s Find the "lastkey" Any
+TASTE[Esc] -> Tasten: Tab Down Space Ctrl+u 
+    t =   248.10s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =   248.10s     Wait for de.sxbyy.padcommander to idle
+    t =   248.13s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   248.26s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   248.35s         Wait for com.apple.springboard to idle
+    t =   248.40s     Synthesize event
+    t =   248.67s     Wait for de.sxbyy.padcommander to idle
+    t =   249.72s Find the "lastkey" Any
+TASTE[Enter] -> Tasten: Tab Down Space Ctrl+u 
+    t =   257.16s Added attachment named '20-tastatur-enter'
+    t =   257.16s Type '7' key with modifiers '⌘' (0x10)
+    t =   257.16s     Wait for de.sxbyy.padcommander to idle
+    t =   257.17s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   257.32s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   257.45s         Wait for com.apple.springboard to idle
+    t =   257.49s     Synthesize event
+    t =   257.86s     Wait for de.sxbyy.padcommander to idle
+    t =   259.45s Find the "lastkey" Any
+TASTE[Cmd+7] -> Tasten: Tab Down Space Ctrl+u F7 
+    t =   260.50s Waiting 5.0s for "dialog-field" TextField to exist
+    t =   261.52s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-field" TextField`
+    t =   261.52s         Checking existence of `"dialog-field" TextField`
+    t =   263.02s Added attachment named '20b-cmd7-neuer-ordner'
+    t =   263.02s Type '.' key with modifiers '⌘' (0x10)
+    t =   263.02s     Wait for de.sxbyy.padcommander to idle
+    t =   263.02s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   263.11s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   263.21s         Wait for com.apple.springboard to idle
+    t =   263.26s     Synthesize event
+    t =   263.65s     Wait for de.sxbyy.padcommander to idle
+    t =   265.03s Find the "lastkey" Any
+TASTE[Cmd+.] -> Tasten: Tab Down Space Ctrl+u F7 
+    t =   266.25s Checking existence of `"dialog-field" TextField`
+    t =   266.34s Type '=' key with modifiers '⌘' (0x10)
+    t =   266.34s     Wait for de.sxbyy.padcommander to idle
+    t =   266.34s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   266.40s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   266.47s         Wait for com.apple.springboard to idle
+    t =   266.52s     Synthesize event
+    t =   266.91s     Wait for de.sxbyy.padcommander to idle
+    t =   268.01s Find the "lastkey" Any
+TASTE[Cmd+=] -> Tasten: Tab Down Space Ctrl+u F7 Cmd+= 
+    t =   269.55s Added attachment named '20c-schrift-gross'
+    t =   269.55s Type '-' key with modifiers '⌘' (0x10)
+    t =   269.55s     Wait for de.sxbyy.padcommander to idle
+    t =   269.56s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   269.68s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   269.79s         Wait for com.apple.springboard to idle
+    t =   269.85s     Synthesize event
+    t =   270.26s     Wait for de.sxbyy.padcommander to idle
+    t =   271.32s Find the "lastkey" Any
+TASTE[Cmd+-] -> Tasten: Tab Down Space Ctrl+u F7 Cmd+= Cmd+- 
+    t =   271.52s Waiting 8.0s for "fkey-F7" Any to exist
+    t =   272.55s     Checking `Expect predicate `existsNoRetry == 1` for object "fkey-F7" Any`
+    t =   272.56s         Checking existence of `"fkey-F7" Any`
+    t =   272.82s Tap "fkey-F7" Any
+    t =   272.82s     Wait for de.sxbyy.padcommander to idle
+    t =   272.83s     Find the "fkey-F7" Any
+    t =   273.19s     Check for interrupting elements affecting "fkey-F7" Button
+    t =   273.26s         Wait for com.apple.springboard to idle
+    t =   273.35s     Synthesize event
+    t =   273.71s     Wait for de.sxbyy.padcommander to idle
+    t =   274.38s Waiting 5.0s for "dialog-field" TextField to exist
+    t =   275.42s     Checking `Expect predicate `existsNoRetry == 1` for object "dialog-field" TextField`
+    t =   275.42s         Checking existence of `"dialog-field" TextField`
+    t =   275.60s Type '⎋' key (XCUIKeyboardKeyEscape) with no modifiers
+    t =   275.60s     Wait for de.sxbyy.padcommander to idle
+    t =   275.60s     Find the Target Application 'de.sxbyy.padcommander'
+    t =   275.70s     Check for interrupting elements affecting "Pad Commander" Application
+    t =   275.91s         Wait for com.apple.springboard to idle
+    t =   276.00s     Synthesize event
+    t =   276.29s     Wait for de.sxbyy.padcommander to idle
+    t =   278.72s Find the "lastkey" Any
+TASTE[Esc im Feld] -> Tasten: Tab Down Space Ctrl+u F7 Cmd+= Cmd+- 
+    t =   278.96s Checking existence of `"dialog-field" TextField`
+ESC-FELD geschlossen: false
+    t =   279.07s Checking existence of `"dialog-cancel" Any`
+    t =   279.34s Find the "dialog-cancel" Any
+    t =   279.60s Tap "dialog-cancel" Any
+    t =   279.60s     Wait for de.sxbyy.padcommander to idle
+    t =   279.61s     Find the "dialog-cancel" Any
+    t =   279.92s     Check for interrupting elements affecting "dialog-cancel" Button
+    t =   280.03s         Wait for com.apple.springboard to idle
+    t =   280.11s     Synthesize event
+    t =   280.44s     Wait for de.sxbyy.padcommander to idle
+    t =   281.80s Added attachment named '21-tastatur-ende'
+    t =   281.81s Tear Down
+Test Case '-[PadCommanderUITests.PadCommanderUITests testRundgang]' passed (282.485 seconds).
+Test Case '-[PadCommanderUITests.PadCommanderUITests testTastenZuordnung]' started.
+    t =     0.00s Start Test at 2026-12-25 23:52:31.033
+    t =     0.21s Set Up
+    t =     0.21s     Setting device orientation to Landscape Left
+    t =     0.23s         Wait for de.sxbyy.padcommander to idle
+    t =     0.23s         Wait for com.apple.springboard to idle
+    t =     0.24s     Open de.sxbyy.padcommander
+    t =     0.24s         Launch de.sxbyy.padcommander
+    t =     0.24s             Terminate de.sxbyy.padcommander:15114
+    t =     2.54s             Setting up automation session
+    t =     7.22s             Wait for de.sxbyy.padcommander to idle
+    t =    10.53s Terminate de.sxbyy.padcommander:24952
+    t =    11.60s Open de.sxbyy.padcommander
+    t =    11.61s     Launch de.sxbyy.padcommander
+    t =    16.64s         Setting up automation session
+    t =    18.93s         Wait for de.sxbyy.padcommander to idle
+    t =    21.47s Waiting 20.0s for "row-L-Bilder" Any to exist
+    t =    22.50s     Checking `Expect predicate `existsNoRetry == 1` for object "row-L-Bilder" Any`
+    t =    22.50s         Checking existence of `"row-L-Bilder" Any`
+    t =    24.11s Find the "lastkey" Any
+    t =    24.34s Type 'F1' key (XCUIKeyboardKeyF1) with no modifiers
+    t =    24.34s     Wait for de.sxbyy.padcommander to idle
+    t =    24.34s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    24.46s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    24.61s         Wait for com.apple.springboard to idle
+    t =    24.68s     Synthesize event
+    t =    24.94s     Wait for de.sxbyy.padcommander to idle
+    t =    25.40s Find the "lastkey" Any
+ZUORDNUNG F1 -> 
+    t =    25.54s Type 'F2' key (XCUIKeyboardKeyF2) with no modifiers
+    t =    25.54s     Wait for de.sxbyy.padcommander to idle
+    t =    25.55s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    25.62s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    25.71s         Wait for com.apple.springboard to idle
+    t =    25.76s     Synthesize event
+    t =    26.13s     Wait for de.sxbyy.padcommander to idle
+    t =    26.67s Find the "lastkey" Any
+ZUORDNUNG F2 -> F1 
+    t =    26.94s Type 'F3' key (XCUIKeyboardKeyF3) with no modifiers
+    t =    26.94s     Wait for de.sxbyy.padcommander to idle
+    t =    26.95s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    27.05s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    27.13s         Wait for com.apple.springboard to idle
+    t =    27.18s     Synthesize event
+    t =    27.55s     Wait for de.sxbyy.padcommander to idle
+    t =    28.00s Find the "lastkey" Any
+ZUORDNUNG F3 -> F2 
+    t =    28.18s Type 'F4' key (XCUIKeyboardKeyF4) with no modifiers
+    t =    28.18s     Wait for de.sxbyy.padcommander to idle
+    t =    28.18s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    28.23s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    28.34s         Wait for com.apple.springboard to idle
+    t =    28.38s     Synthesize event
+    t =    28.75s     Wait for de.sxbyy.padcommander to idle
+    t =    29.18s Find the "lastkey" Any
+ZUORDNUNG F4 -> F3 
+    t =    29.58s Type 'F5' key (XCUIKeyboardKeyF5) with no modifiers
+    t =    29.59s     Wait for de.sxbyy.padcommander to idle
+    t =    29.59s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    29.67s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    29.75s         Wait for com.apple.springboard to idle
+    t =    29.78s     Synthesize event
+    t =    30.14s     Wait for de.sxbyy.padcommander to idle
+    t =    30.61s Find the "lastkey" Any
+ZUORDNUNG F5 -> F4 
+    t =    30.82s Type 'F6' key (XCUIKeyboardKeyF6) with no modifiers
+    t =    30.82s     Wait for de.sxbyy.padcommander to idle
+    t =    30.83s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    30.91s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    31.02s         Wait for com.apple.springboard to idle
+    t =    31.08s     Synthesize event
+    t =    31.42s     Wait for de.sxbyy.padcommander to idle
+    t =    31.84s Find the "lastkey" Any
+ZUORDNUNG F6 -> F5 
+    t =    32.19s Type 'F7' key (XCUIKeyboardKeyF7) with no modifiers
+    t =    32.19s     Wait for de.sxbyy.padcommander to idle
+    t =    32.19s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    32.27s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    32.42s         Wait for com.apple.springboard to idle
+    t =    32.49s     Synthesize event
+    t =    32.93s     Wait for de.sxbyy.padcommander to idle
+    t =    33.34s Find the "lastkey" Any
+ZUORDNUNG F7 -> F6 
+    t =    33.75s Type 'F8' key (XCUIKeyboardKeyF8) with no modifiers
+    t =    33.75s     Wait for de.sxbyy.padcommander to idle
+    t =    33.76s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    33.88s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    33.98s         Wait for com.apple.springboard to idle
+    t =    34.04s     Synthesize event
+    t =    34.40s     Wait for de.sxbyy.padcommander to idle
+    t =    34.85s Find the "lastkey" Any
+ZUORDNUNG F8 -> F7 
+    t =    35.03s Type 'F9' key (XCUIKeyboardKeyF9) with no modifiers
+    t =    35.03s     Wait for de.sxbyy.padcommander to idle
+    t =    35.03s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    35.08s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    35.16s         Wait for com.apple.springboard to idle
+    t =    35.20s     Synthesize event
+    t =    35.56s     Wait for de.sxbyy.padcommander to idle
+    t =    35.97s Find the "lastkey" Any
+ZUORDNUNG F9 -> F8 
+    t =    36.29s Type 'F10' key (XCUIKeyboardKeyF10) with no modifiers
+    t =    36.29s     Wait for de.sxbyy.padcommander to idle
+    t =    36.30s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    36.54s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    36.64s         Wait for com.apple.springboard to idle
+    t =    36.68s     Synthesize event
+    t =    37.03s     Wait for de.sxbyy.padcommander to idle
+    t =    37.48s Find the "lastkey" Any
+ZUORDNUNG F10 -> F9 
+    t =    37.77s Type '⇥' key (XCUIKeyboardKeyTab) with no modifiers
+    t =    37.77s     Wait for de.sxbyy.padcommander to idle
+    t =    37.77s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    37.87s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    37.97s         Wait for com.apple.springboard to idle
+    t =    38.03s     Synthesize event
+    t =    38.43s     Wait for de.sxbyy.padcommander to idle
+    t =    38.85s Find the "lastkey" Any
+ZUORDNUNG Tab -> Tab 
+    t =    39.03s Type '↑' key (XCUIKeyboardKeyUpArrow) with no modifiers
+    t =    39.03s     Wait for de.sxbyy.padcommander to idle
+    t =    39.03s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    39.10s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    39.19s         Wait for com.apple.springboard to idle
+    t =    39.25s     Synthesize event
+    t =    39.62s     Wait for de.sxbyy.padcommander to idle
+    t =    40.09s Find the "lastkey" Any
+ZUORDNUNG Up -> Up 
+    t =    40.29s Type '↓' key (XCUIKeyboardKeyDownArrow) with no modifiers
+    t =    40.29s     Wait for de.sxbyy.padcommander to idle
+    t =    40.30s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    40.41s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    40.51s         Wait for com.apple.springboard to idle
+    t =    40.56s     Synthesize event
+    t =    40.93s     Wait for de.sxbyy.padcommander to idle
+    t =    41.35s Find the "lastkey" Any
+ZUORDNUNG Down -> Down 
+    t =    41.58s Type '←' key (XCUIKeyboardKeyLeftArrow) with no modifiers
+    t =    41.58s     Wait for de.sxbyy.padcommander to idle
+    t =    41.59s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    41.70s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    41.82s         Wait for com.apple.springboard to idle
+    t =    41.87s     Synthesize event
+    t =    42.25s     Wait for de.sxbyy.padcommander to idle
+    t =    42.68s Find the "lastkey" Any
+ZUORDNUNG Left -> Left 
+    t =    42.94s Type '→' key (XCUIKeyboardKeyRightArrow) with no modifiers
+    t =    42.94s     Wait for de.sxbyy.padcommander to idle
+    t =    42.94s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    43.03s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    43.12s         Wait for com.apple.springboard to idle
+    t =    43.16s     Synthesize event
+    t =    43.51s     Wait for de.sxbyy.padcommander to idle
+    t =    43.93s Find the "lastkey" Any
+ZUORDNUNG Right -> Right 
+    t =    44.24s Type '⎋' key (XCUIKeyboardKeyEscape) with no modifiers
+    t =    44.24s     Wait for de.sxbyy.padcommander to idle
+    t =    44.25s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    44.35s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    44.50s         Wait for com.apple.springboard to idle
+    t =    44.56s     Synthesize event
+    t =    44.80s     Wait for de.sxbyy.padcommander to idle
+    t =    45.24s Find the "lastkey" Any
+ZUORDNUNG Esc -> 
+    t =    45.41s Type ' ' key (XCUIKeyboardKeySpace) with no modifiers
+    t =    45.41s     Wait for de.sxbyy.padcommander to idle
+    t =    45.41s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    45.46s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    45.53s         Wait for com.apple.springboard to idle
+    t =    45.56s     Synthesize event
+    t =    45.91s     Wait for de.sxbyy.padcommander to idle
+    t =    46.32s Find the "lastkey" Any
+ZUORDNUNG Space -> Space 
+    t =    46.49s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =    46.49s     Wait for de.sxbyy.padcommander to idle
+    t =    46.49s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    46.59s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    46.71s         Wait for com.apple.springboard to idle
+    t =    46.75s     Synthesize event
+    t =    47.00s     Wait for de.sxbyy.padcommander to idle
+    t =    47.43s Find the "lastkey" Any
+ZUORDNUNG Enter -> 
+    t =    47.56s Type 'u' key with modifiers '⌃' (0x04)
+    t =    47.56s     Wait for de.sxbyy.padcommander to idle
+    t =    47.57s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    47.61s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    47.70s         Wait for com.apple.springboard to idle
+    t =    47.73s     Synthesize event
+    t =    48.12s     Wait for de.sxbyy.padcommander to idle
+    t =    48.56s Find the "lastkey" Any
+ZUORDNUNG Ctrl+U -> Ctrl+u 
+    t =    48.87s Find the "lastkey" Any
+    t =    49.27s Type 'F7' key (XCUIKeyboardKeyF7) with modifiers '⌥' (0x08)
+    t =    49.27s     Wait for de.sxbyy.padcommander to idle
+    t =    49.27s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    49.37s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    49.44s         Wait for com.apple.springboard to idle
+    t =    49.49s     Synthesize event
+    t =    49.86s     Wait for de.sxbyy.padcommander to idle
+    t =    50.27s Find the "lastkey" Any
+ZUORDNUNG Alt+F7 -> 
+    t =    50.59s Find the "lastkey" Any
+    t =    51.26s Type '1' key with modifiers '⌘' (0x10)
+    t =    51.26s     Wait for de.sxbyy.padcommander to idle
+    t =    51.26s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    51.35s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    51.44s         Wait for com.apple.springboard to idle
+    t =    51.47s     Synthesize event
+    t =    51.85s     Wait for de.sxbyy.padcommander to idle
+    t =    52.27s Type '2' key with modifiers '⌘' (0x10)
+    t =    52.27s     Wait for de.sxbyy.padcommander to idle
+    t =    52.27s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    52.35s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    52.44s         Wait for com.apple.springboard to idle
+    t =    52.47s     Synthesize event
+    t =    52.83s     Wait for de.sxbyy.padcommander to idle
+    t =    53.24s Type '3' key with modifiers '⌘' (0x10)
+    t =    53.24s     Wait for de.sxbyy.padcommander to idle
+    t =    53.24s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    53.33s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    53.42s         Wait for com.apple.springboard to idle
+    t =    53.45s     Synthesize event
+    t =    53.83s     Wait for de.sxbyy.padcommander to idle
+    t =    54.25s Type '4' key with modifiers '⌘' (0x10)
+    t =    54.25s     Wait for de.sxbyy.padcommander to idle
+    t =    54.25s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    54.37s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    54.52s         Wait for com.apple.springboard to idle
+    t =    54.58s     Synthesize event
+    t =    54.95s     Wait for de.sxbyy.padcommander to idle
+    t =    55.38s Type '5' key with modifiers '⌘' (0x10)
+    t =    55.38s     Wait for de.sxbyy.padcommander to idle
+    t =    55.39s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    55.48s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    55.58s         Wait for com.apple.springboard to idle
+    t =    55.63s     Synthesize event
+    t =    56.07s     Wait for de.sxbyy.padcommander to idle
+    t =    56.50s Type '6' key with modifiers '⌘' (0x10)
+    t =    56.50s     Wait for de.sxbyy.padcommander to idle
+    t =    56.51s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    56.67s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    56.76s         Wait for com.apple.springboard to idle
+    t =    56.81s     Synthesize event
+    t =    57.19s     Wait for de.sxbyy.padcommander to idle
+    t =    57.61s Type '7' key with modifiers '⌘' (0x10)
+    t =    57.61s     Wait for de.sxbyy.padcommander to idle
+    t =    57.62s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    57.69s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    57.77s         Wait for com.apple.springboard to idle
+    t =    57.81s     Synthesize event
+    t =    58.18s     Wait for de.sxbyy.padcommander to idle
+    t =    58.73s Type '8' key with modifiers '⌘' (0x10)
+    t =    58.73s     Wait for de.sxbyy.padcommander to idle
+    t =    58.73s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    58.84s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    58.93s         Wait for com.apple.springboard to idle
+    t =    59.01s     Synthesize event
+    t =    59.42s     Wait for de.sxbyy.padcommander to idle
+    t =    59.85s Type '9' key with modifiers '⌘' (0x10)
+    t =    59.85s     Wait for de.sxbyy.padcommander to idle
+    t =    59.85s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    59.92s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    60.02s         Wait for com.apple.springboard to idle
+    t =    60.07s     Synthesize event
+    t =    60.46s     Wait for de.sxbyy.padcommander to idle
+    t =    60.90s Type '0' key with modifiers '⌘' (0x10)
+    t =    60.90s     Wait for de.sxbyy.padcommander to idle
+    t =    60.90s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    61.05s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    61.28s         Wait for com.apple.springboard to idle
+    t =    61.32s     Synthesize event
+    t =    61.85s     Wait for de.sxbyy.padcommander to idle
+    t =    62.28s Type '.' key with modifiers '⌘' (0x10)
+    t =    62.28s     Wait for de.sxbyy.padcommander to idle
+    t =    62.29s     Find the Target Application 'de.sxbyy.padcommander'
+    t =    62.36s     Check for interrupting elements affecting "Pad Commander" Application
+    t =    62.43s         Wait for com.apple.springboard to idle
+    t =    62.47s     Synthesize event
+    t =    62.84s     Wait for de.sxbyy.padcommander to idle
+    t =    63.28s Find the "lastkey" Any
+ZUORDNUNG Cmd+Ziffern -> F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 Esc
+    t =    64.88s Added attachment named '30-tastenzuordnung'
+    t =    64.88s Tear Down
+Test Case '-[PadCommanderUITests.PadCommanderUITests testTastenZuordnung]' passed (65.194 seconds).
+Test Suite 'PadCommanderUITests' passed at 2026-12-25 23:53:36.226.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 347.679 (347.683) seconds
+Test Suite 'PadCommanderUITests.xctest' passed at 2026-12-25 23:53:36.227.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 347.679 (347.684) seconds
+Test Suite 'All tests' passed at 2026-12-25 23:53:36.228.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 347.679 (347.686) seconds
